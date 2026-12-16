@@ -14,8 +14,8 @@ const WEDDING_CONFIG = {
   coupleNames: 'Dilsara & Isuru',
   ceremonyIsoDate: '2027-01-14T10:40:00+05:30',
   venueAddress: "Earl's Regent Hotel, 40/1 Deveni Rajasinghe Mawatha, Kandy, Sri Lanka",
-  dilsaraWhatsapp: '94700000000', // TODO: Replace with Dilsara's WhatsApp number
-  isuruWhatsapp: '94700000000',   // TODO: Replace with Isuru's WhatsApp number
+  dilsaraWhatsapp: '94750603533',
+  isuruWhatsapp: '94754762307',
   formspreeEndpoint: ''           // TODO: Add your Formspree URL e.g. 'https://formspree.io/f/your-id'
 };
 

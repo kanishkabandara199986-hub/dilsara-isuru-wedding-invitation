@@ -3,56 +3,214 @@
    Animations & Micro-interactions (Pink, Ivory & White)
    ========================================================================== */
 
-/* --- Fairytale Preloader Screen --- */
+/* --- Enchanted Fairytale Storybook Preloader Screen --- */
 #loading-screen {
   position: fixed;
   inset: 0;
   width: 100vw;
-  height: 100vh;
-  background: radial-gradient(circle at center, #FFFFFF 0%, #FDF4F7 55%, #F6ECE6 100%);
+  height: 100dvh;
+  background:
+    radial-gradient(circle at 50% 38%, #FFFFFF 0%, #FDF2F6 44%, #F8E7EE 78%, #F4E9E3 100%);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   z-index: 99999;
-  transition: opacity 1.2s ease-in-out, visibility 1.2s;
+  transition: opacity 1.1s ease-in-out, visibility 1.1s;
   overflow: hidden;
+  padding: 28px 20px;
 }
 
+/* Outer Luxury Storybook Border */
 #loading-screen::before {
   content: '';
   position: absolute;
-  inset: 16px;
-  border: 1.5px solid rgba(212, 141, 163, 0.38);
-  border-radius: 18px;
+  inset: 14px;
+  border: 1.5px solid rgba(212, 141, 163, 0.45);
+  border-radius: 22px;
   pointer-events: none;
+  z-index: 1;
+}
+
+/* Inner Champagne Hairline Border */
+#loading-screen::after {
+  content: '';
+  position: absolute;
+  inset: 22px;
+  border: 1px solid rgba(212, 178, 140, 0.35);
+  border-radius: 16px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Soft Glowing Fairytale Halo Behind Centerpiece */
+.loader-aura {
+  position: absolute;
+  top: 42%;
+  left: 50%;
+  width: 340px;
+  height: 340px;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.95) 0%, rgba(247, 214, 226, 0.42) 48%, transparent 72%);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+  animation: auraBreath 4s ease-in-out infinite alternate;
+}
+
+@keyframes auraBreath {
+  0% { transform: translate(-50%, -50%) scale(0.94); opacity: 0.78; }
+  100% { transform: translate(-50%, -50%) scale(1.08); opacity: 1; }
+}
+
+/* 4 Ornate Corner Rose & Vine Flourishes */
+.loader-corner {
+  position: absolute;
+  width: 108px;
+  height: 108px;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0.9;
+}
+
+.loader-corner.tl { top: 18px; left: 18px; }
+.loader-corner.tr { top: 18px; right: 18px; transform: scaleX(-1); }
+.loader-corner.bl { bottom: 18px; left: 18px; transform: scaleY(-1); }
+.loader-corner.br { bottom: 18px; right: 18px; transform: scale(-1, -1); }
+
+/* Floating Fairy Stars & Drifting Blush Petals */
+.loader-atmosphere {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.loader-star {
+  position: absolute;
+  color: #D4B28C;
+  font-size: 13px;
+  text-shadow: 0 0 8px rgba(236, 194, 208, 0.9);
+  animation: loaderStarTwinkle 3.2s ease-in-out infinite;
+}
+
+.loader-star.s1 { top: 14%; left: 18%; font-size: 14px; animation-delay: 0s; color: #D48DA3; }
+.loader-star.s2 { top: 20%; right: 16%; font-size: 11px; animation-delay: 0.6s; }
+.loader-star.s3 { top: 34%; left: 11%; font-size: 10px; animation-delay: 1.1s; }
+.loader-star.s4 { top: 31%; right: 12%; font-size: 15px; animation-delay: 1.6s; color: #D48DA3; }
+.loader-star.s5 { bottom: 29%; left: 14%; font-size: 14px; animation-delay: 0.4s; color: #D48DA3; }
+.loader-star.s6 { bottom: 26%; right: 15%; font-size: 11px; animation-delay: 1.3s; }
+.loader-star.s7 { bottom: 15%; left: 24%; font-size: 10px; animation-delay: 1.9s; }
+.loader-star.s8 { bottom: 14%; right: 22%; font-size: 13px; animation-delay: 0.9s; color: #D48DA3; }
+
+@keyframes loaderStarTwinkle {
+  0%, 100% { opacity: 0.28; transform: scale(0.82) rotate(0deg); }
+  50% { opacity: 1; transform: scale(1.22) rotate(18deg); }
+}
+
+.loader-petal {
+  position: absolute;
+  top: -24px;
+  width: 14px;
+  height: 20px;
+  border-radius: 70% 10% 70% 10%;
+  background: linear-gradient(135deg, #FFFFFF 0%, #FADAE5 50%, #E6A3B8 100%);
+  opacity: 0.58;
+  box-shadow: 0 2px 8px rgba(212, 141, 163, 0.25);
+  animation: loaderPetalFall 6.5s linear infinite;
+}
+
+.loader-petal.p1 { left: 12%; width: 12px; height: 17px; animation-duration: 6.2s; animation-delay: -1s; }
+.loader-petal.p2 { left: 28%; width: 15px; height: 21px; animation-duration: 7.4s; animation-delay: -3.2s; }
+.loader-petal.p3 { left: 48%; width: 11px; height: 16px; animation-duration: 6.8s; animation-delay: -4.5s; }
+.loader-petal.p4 { left: 68%; width: 14px; height: 19px; animation-duration: 7.1s; animation-delay: -2.1s; }
+.loader-petal.p5 { left: 82%; width: 12px; height: 17px; animation-duration: 5.9s; animation-delay: -5.2s; }
+.loader-petal.p6 { left: 90%; width: 13px; height: 18px; animation-duration: 7.8s; animation-delay: -0.6s; }
+
+@keyframes loaderPetalFall {
+  0% { transform: translateY(-20px) translateX(0px) rotate(0deg); opacity: 0; }
+  12% { opacity: 0.65; }
+  50% { transform: translateY(50vh) translateX(22px) rotate(160deg); opacity: 0.58; }
+  88% { opacity: 0.45; }
+  100% { transform: translateY(105vh) translateX(-16px) rotate(330deg); opacity: 0; }
 }
 
 .loading-content {
+  position: relative;
+  z-index: 3;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 18px;
+  justify-content: space-between;
+  gap: 16px;
   text-align: center;
-  padding: 2rem;
-  max-width: 360px;
+  padding: 1.5rem 1.2rem;
+  max-width: 370px;
+  width: 100%;
+  min-height: min(560px, 78dvh);
+}
+
+.loader-top-kicker {
+  font-family: 'Cinzel', serif;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #9C6275;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 16px;
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(212, 141, 163, 0.38);
+  border-radius: 24px;
+  box-shadow: 0 4px 14px rgba(142, 74, 95, 0.06);
+}
+
+.loader-top-kicker span {
+  color: #D4B28C;
+}
+
+/* Enchanted Crest Wrapper with Rotating Orbit Ring */
+.loader-crest-wrap {
+  position: relative;
+  width: 188px;
+  height: 188px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0.2rem 0;
+}
+
+.loader-orbit-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  animation: spinOrbitSlow 28s linear infinite;
+}
+
+@keyframes spinOrbitSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
 }
 
 .fairytale-loader-emblem {
-  width: 96px;
-  height: 96px;
-  filter: drop-shadow(0 6px 18px rgba(212, 141, 163, 0.35));
-  animation: floatCrest 3.5s ease-in-out infinite alternate;
+  width: 164px;
+  height: 164px;
+  filter: drop-shadow(0 10px 24px rgba(182, 107, 130, 0.25));
+  animation: floatCrest 3.6s ease-in-out infinite alternate;
 }
 
 @keyframes floatCrest {
   0% {
-    transform: translateY(8px) scale(0.97);
-    filter: drop-shadow(0 4px 12px rgba(212, 141, 163, 0.3));
+    transform: translateY(6px) scale(0.98);
+    filter: drop-shadow(0 6px 16px rgba(182, 107, 130, 0.22));
   }
   100% {
-    transform: translateY(-8px) scale(1.04);
-    filter: drop-shadow(0 10px 24px rgba(212, 141, 163, 0.55));
+    transform: translateY(-6px) scale(1.03);
+    filter: drop-shadow(0 12px 28px rgba(182, 107, 130, 0.38));
   }
 }
 
@@ -60,42 +218,114 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 6px;
+  gap: 7px;
+  width: 100%;
 }
 
 .loading-names-script {
   font-family: 'Great Vibes', cursive;
-  font-size: 2.6rem;
+  font-size: 3.1rem;
   font-weight: 400;
   color: #8E4A5F;
-  line-height: 1.1;
+  line-height: 1.08;
+  text-shadow: 0 3px 16px rgba(236, 194, 208, 0.75);
 }
 
 .loading-names-sub {
   font-family: 'Cinzel', serif;
-  font-size: 0.75rem;
-  letter-spacing: 3.5px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 3.8px;
   text-transform: uppercase;
   color: #A6825B;
 }
 
+.loader-mini-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 150px;
+  margin: 4px auto;
+}
+
+.loader-mini-divider span {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #D48DA3, #D4B28C);
+}
+
+.loader-mini-divider span:last-child {
+  background: linear-gradient(270deg, transparent, #D48DA3, #D4B28C);
+}
+
+.loader-mini-divider i {
+  font-style: normal;
+  font-size: 11px;
+  color: #D4B28C;
+}
+
+.loader-date-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 7px 18px;
+  border-radius: 26px;
+  background: rgba(255, 255, 255, 0.86);
+  border: 1px solid rgba(212, 141, 163, 0.45);
+  box-shadow: 0 6px 18px rgba(142, 74, 95, 0.08);
+  font-family: 'Montserrat', sans-serif;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #7D4256;
+  margin-top: 2px;
+}
+
+.loader-pill-dot {
+  color: #D4B28C;
+}
+
 .progress-container {
-  width: 220px;
-  height: 4px;
-  background: rgba(212, 141, 163, 0.22);
-  border-radius: 10px;
-  overflow: hidden;
-  margin-top: 10px;
+  width: 240px;
+  max-width: 82%;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(212, 141, 163, 0.42);
+  border-radius: 12px;
+  overflow: visible;
+  margin-top: 12px;
   position: relative;
+  box-shadow: inset 0 1px 3px rgba(142, 74, 95, 0.08);
 }
 
 .progress-bar {
   height: 100%;
   width: 0%;
-  background: linear-gradient(90deg, #ECC2D0, #8E4A5F, #D4B28C, #ECC2D0);
+  border-radius: 12px;
+  background: linear-gradient(90deg, #F3CEDB, #C97A92, #8E4A5F, #D4B28C);
   background-size: 200% 100%;
   animation: shimmerProgress 1.6s linear infinite;
   transition: width 0.1s linear;
+  position: relative;
+}
+
+/* Glowing Fairy-Dust Tip on Progress Bar */
+.progress-bar::after {
+  content: '';
+  position: absolute;
+  right: -4px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  border: 1.5px solid #D48DA3;
+  box-shadow: 0 0 10px rgba(212, 141, 163, 0.95), 0 0 18px rgba(212, 178, 140, 0.7);
 }
 
 @keyframes shimmerProgress {
@@ -105,12 +335,41 @@
 
 .progress-text {
   font-family: 'Montserrat', sans-serif;
-  font-size: 0.7rem;
-  color: #9C6E7C;
+  font-size: 0.68rem;
+  color: #8E5B6C;
   letter-spacing: 2.2px;
   text-transform: uppercase;
+  margin-top: 5px;
+  font-weight: 600;
+}
+
+.loader-footer-flourish {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
   margin-top: 4px;
-  font-weight: 500;
+}
+
+.loader-whisper {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 15px;
+  font-style: italic;
+  color: #936E7A;
+  letter-spacing: 0.4px;
+}
+
+.loader-bottom-vine {
+  width: 150px;
+  height: 20px;
+}
+
+@media (max-width: 380px) {
+  .loader-corner { width: 86px; height: 86px; }
+  .loader-crest-wrap { width: 164px; height: 164px; }
+  .fairytale-loader-emblem { width: 144px; height: 144px; }
+  .loading-names-script { font-size: 2.65rem; }
+  .loader-top-kicker { font-size: 9px; letter-spacing: 2.2px; padding: 5px 12px; }
 }
 
 /* --- Fairy Blush Ripple Click / Tap Effect --- */
