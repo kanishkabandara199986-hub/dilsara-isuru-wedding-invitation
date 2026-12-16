@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dilsara & Isuru | Fairytale Wedding Invitation</title>
+
+  <!-- Primary Meta Tags -->
+  <meta name="title" content="Dilsara & Isuru | Fairytale Wedding Invitation" />
+  <meta name="description" content="Together with our families, we joyfully invite you to celebrate the fairytale wedding of Dilsara & Isuru on January 04, 2027 at Earl's Regent Hotel, Kandy." />
+  <meta name="theme-color" content="#8E4A5F" />
+
+  <!-- Open Graph / Facebook / WhatsApp -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Dilsara & Isuru | Fairytale Wedding Invitation" />
+  <meta property="og:description" content="Join us as our fairytale begins — Monday, January 04, 2027 • Poruwa Ceremony at 10:40 AM • Earl's Regent Hotel, Kandy." />
+  <!-- TODO: Replace og:url and og:image once deployed with the couple's preview photo -->
+  <!-- <meta property="og:url" content="https://your-wedding-domain.com/" /> -->
+  <!-- <meta property="og:image" content="https://your-wedding-domain.com/preview.jpg" /> -->
+
+  <!-- Twitter Meta Tags -->
+  <meta property="twitter:card" content="summary_large_image" />
+  <meta property="twitter:title" content="Dilsara & Isuru | Fairytale Wedding Invitation" />
+  <meta property="twitter:description" content="Join us as our fairytale begins — Monday, January 04, 2027 • Poruwa Ceremony at 10:40 AM • Earl's Regent Hotel, Kandy." />
+
+  <!-- Google Fonts: Classic Fairytale Script & Luxury Serifs -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tabler Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" />
+
+  <!-- AOS (Animate on Scroll) -->
+  <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+
+  <!-- Custom Stylesheets -->
+  <link rel="stylesheet" href="./css/style.css" />
+  <link rel="stylesheet" href="./css/animations.css" />
+</head>
+
+<body class="inv-wrap">
+  <!-- Interactive Floating Rose Petals & Fairy Dust Canvas -->
+  <canvas id="floating-petals-canvas" class="floating-petals-canvas" aria-hidden="true"></canvas>
+
+  <!-- Custom Fairy Sparkle Cursor for Desktop -->
+  <div class="custom-cursor" aria-hidden="true">✦</div>
+
+  <!-- Fairytale Preloader Screen -->
+  <div id="loading-screen" role="dialog" aria-modal="true" aria-label="Opening Wedding Invitation">
+    <div class="loading-content">
+      <!-- Enchanted Floral Wreath & Star Crest SVG -->
+      <svg class="fairytale-loader-emblem" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="50" cy="50" r="44" stroke="#ECC2D0" stroke-width="1.5" stroke-dasharray="3 4"/>
+        <circle cx="50" cy="50" r="37" stroke="#D4B28C" stroke-width="1" opacity="0.85"/>
+        <!-- Delicate Rose Petals -->
+        <g fill="#E6AFC1" opacity="0.85">
+          <path d="M50 15 C53 23 56 29 50 37 C44 29 47 23 50 15 Z"/>
+          <path d="M50 85 C53 77 56 71 50 63 C44 71 47 77 50 85 Z"/>
+          <path d="M15 50 C23 53 29 56 37 50 C29 44 23 47 15 50 Z"/>
+          <path d="M85 50 C77 53 71 56 63 50 C71 44 77 47 85 50 Z"/>
+        </g>
+        <!-- Four-Point Fairytale Star -->
+        <path d="M50 34 L53.2 46.8 L66 50 L53.2 53.2 L50 66 L46.8 53.2 L34 50 L46.8 46.8 Z" fill="#D48DA3"/>
+        <circle cx="50" cy="50" r="4" fill="#FFFDFA" stroke="#D4B28C" stroke-width="1.2"/>
+        <!-- Tiny Twinkling Stars -->
+        <circle cx="26" cy="26" r="2" fill="#D4B28C" class="twinkle-star"/>
+        <circle cx="74" cy="26" r="1.8" fill="#D48DA3" class="twinkle-star"/>
+        <circle cx="26" cy="74" r="1.8" fill="#D48DA3" class="twinkle-star"/>
+        <circle cx="74" cy="74" r="2" fill="#D4B28C" class="twinkle-star"/>
+      </svg>
+
+      <div class="loading-text">
+        <span class="loading-names-script">Dilsara & Isuru</span>
+        <span class="loading-names-sub">Once Upon a Dream</span>
+        <div class="progress-container">
+          <div class="progress-bar" id="progress-bar"></div>
+        </div>
+        <div class="progress-text">
+          Opening Invitation • <span id="progress-number">0</span>%
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Fallback reveal if opened as local file (file://) or if ES module is delayed
+    (function() {
+      function reveal() {
+        var loader = document.getElementById('loading-screen');
+        var main = document.getElementById('main-content');
+        if (loader && loader.style.display !== 'none' && (!main || main.style.visibility === 'hidden' || main.style.opacity === '0')) {
+          loader.style.opacity = '0';
+          loader.style.pointerEvents = 'none';
+          setTimeout(function() {
+            loader.style.display = 'none';
+            if (main) {
+              main.style.opacity = '1';
+              main.style.visibility = 'visible';
+            }
+          }, 600);
+        }
+      }
+      if (window.location.protocol === 'file:') {
+        window.addEventListener('DOMContentLoaded', function() {
+          setTimeout(reveal, 600);
+        });
+      }
+      setTimeout(reveal, 2500);
+    })();
+  </script>
+
+  <!-- Floating System Controls -->
+  <aside class="floating-controls" aria-label="Quick Actions">
+    <!-- Music Player Toggle -->
+    <button id="music-toggle" class="control-btn" title="Toggle Background Music" aria-label="Toggle Music">
+      <i class="ti ti-music" id="music-icon" aria-hidden="true"></i>
+    </button>
+  </aside>
+
+  <audio id="bg-music" loop preload="auto" src="./audio/background-music.mp3">
+    <source src="./audio/background-music.mp3" type="audio/mpeg" />
+  </audio>
+
+  <!-- Mobile Storybook Shell Container -->
+  <div class="invitation-shell">
+    <main id="main-content" style="opacity: 0; visibility: hidden;">
+
+      <!-- ===================================================================
+           1. HERO SECTION (ONCE UPON A TIME)
+           =================================================================== -->
+      <section class="hero" id="hero-section" data-aos="fade-in" data-aos-duration="1400">
+        <!-- Fairytale Floral Vine Corner Flourishes -->
+        <svg class="corner-flourish top-left" viewBox="0 0 110 110" fill="none">
+          <path d="M6,6 Q48,8 68,36 Q42,40 24,24 Q14,14 6,6 Z" fill="currentColor" opacity="0.35"/>
+          <path d="M8,14 Q14,56 44,74 Q42,46 24,30 Q14,20 8,14 Z" fill="currentColor" opacity="0.25"/>
+          <path d="M6,6 C34,12 52,28 66,56" stroke="#D4B28C" stroke-width="1.2" opacity="0.7"/>
+          <circle cx="34" cy="24" r="3" fill="#D48DA3" opacity="0.7"/>
+          <circle cx="52" cy="14" r="2" fill="#D4B28C"/>
+          <circle cx="18" cy="48" r="2.2" fill="#D4B28C"/>
+          <path d="M74 22 L75.5 26.5 L80 28 L75.5 29.5 L74 34 L72.5 29.5 L68 28 L72.5 26.5 Z" fill="#D4B28C" opacity="0.8"/>
+        </svg>
+
+        <svg class="corner-flourish top-right" viewBox="0 0 110 110" fill="none">
+          <path d="M6,6 Q48,8 68,36 Q42,40 24,24 Q14,14 6,6 Z" fill="currentColor" opacity="0.35"/>
+          <path d="M8,14 Q14,56 44,74 Q42,46 24,30 Q14,20 8,14 Z" fill="currentColor" opacity="0.25"/>
+          <path d="M6,6 C34,12 52,28 66,56" stroke="#D4B28C" stroke-width="1.2" opacity="0.7"/>
+          <circle cx="34" cy="24" r="3" fill="#D48DA3" opacity="0.7"/>
+          <circle cx="52" cy="14" r="2" fill="#D4B28C"/>
+          <circle cx="18" cy="48" r="2.2" fill="#D4B28C"/>
+          <path d="M74 22 L75.5 26.5 L80 28 L75.5 29.5 L74 34 L72.5 29.5 L68 28 L72.5 26.5 Z" fill="#D4B28C" opacity="0.8"/>
+        </svg>
+
+        <!-- Storybook Epigraph -->
+        <div class="storybook-epigraph">
+          <span>✦</span> Once Upon a Time <span>✦</span>
+        </div>
+        <p class="storybook-sub">Together with our cherished families</p>
+
+        <!-- Couple Names Display -->
+        <div class="hero-names-wrap" data-aos="zoom-in" data-aos-delay="200">
+          <h1 class="couple-names-script">
+            Dilsara <span class="names-ampersand">&amp;</span> Isuru
+          </h1>
+          <p class="couple-names-sub">Invite You to Celebrate Their Union</p>
+        </div>
+
+        <!-- Fairytale Hero Photo Placeholder Frame -->
+        <!-- TO ADD YOUR PHOTO: Place couple-hero.jpg in images/ & public/images/ and uncomment the <img> line below -->
+        <div class="hero-frame-outer" data-aos="zoom-in" data-aos-delay="350">
+          <div class="hero-frame-inner">
+            <!-- <img src="./images/couple-hero.jpg" alt="Dilsara & Isuru" class="couple-hero-img" loading="eager" /> -->
+            <div class="photo-placeholder-art">
+              <!-- Enchanted Fairytale Castle & Crescent Moon SVG -->
+              <svg class="placeholder-castle-svg" viewBox="0 0 140 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <!-- Crescent Moon -->
+                <path d="M98 18 C89 18 83 25 83 33 C83 41 89 48 98 48 C93 45 90 40 90 33 C90 26 93 21 98 18 Z" fill="#E7C9A9" opacity="0.9"/>
+                <!-- Twinkling Fairytale Stars -->
+                <path d="M36 22 L38 28 L44 30 L38 32 L36 38 L34 32 L28 30 L34 28 Z" fill="#D4B28C" class="twinkle-star"/>
+                <path d="M108 42 L109.5 46 L113.5 47.5 L109.5 49 L108 53 L106.5 49 L102.5 47.5 L106.5 46 Z" fill="#D48DA3" class="twinkle-star"/>
+                <circle cx="52" cy="18" r="1.8" fill="#E6AFC1"/>
+                <circle cx="26" cy="52" r="1.5" fill="#D4B28C"/>
+                <!-- Fairytale Castle Spires -->
+                <path d="M70 24 L76 42 H64 L70 24 Z" fill="#D48DA3"/>
+                <rect x="64" y="42" width="12" height="24" fill="#F8E4EB" stroke="#D48DA3" stroke-width="1"/>
+                <path d="M47 44 L52 58 H42 L47 44 Z" fill="#E2A4B8"/>
+                <rect x="42" y="58" width="10" height="26" fill="#FFFFFF" stroke="#D48DA3" stroke-width="1"/>
+                <path d="M93 44 L98 58 H88 L93 44 Z" fill="#E2A4B8"/>
+                <rect x="88" y="58" width="10" height="26" fill="#FFFFFF" stroke="#D48DA3" stroke-width="1"/>
+                <!-- Main Palace Body -->
+                <rect x="52" y="62" width="36" height="44" rx="2" fill="#FFFFFF" stroke="#D48DA3" stroke-width="1.2"/>
+                <rect x="34" y="76" width="18" height="30" fill="#FDF2F6" stroke="#D48DA3" stroke-width="1"/>
+                <rect x="88" y="76" width="18" height="30" fill="#FDF2F6" stroke="#D48DA3" stroke-width="1"/>
+                <!-- Arched Palace Gate -->
+                <path d="M62 106 V88 C62 82 78 82 78 88 V106 Z" fill="#F3CEDB" stroke="#8E4A5F" stroke-width="1.2"/>
+                <!-- Windows -->
+                <path d="M68 50 C68 48 72 48 72 50 V55 H68 Z" fill="#D4B28C"/>
+                <circle cx="70" cy="73" r="3" fill="#E7C9A9"/>
+                <!-- Soft Ground Hills -->
+                <path d="M16 110 Q70 96 124 110" stroke="#ECC2D0" stroke-width="2" stroke-linecap="round"/>
+                <path d="M26 116 Q70 105 114 116" stroke="#D4B28C" stroke-width="1.2" stroke-linecap="round" opacity="0.7"/>
+              </svg>
+              <span class="placeholder-monogram">D &amp; I</span>
+              <span class="placeholder-hint">Couple Hero Photo</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Fairytale Ribbon Badge -->
+        <div class="fairytale-ribbon hero-caption-badge" data-aos="fade-up" data-aos-delay="420">
+          <span class="caption-star">✦</span>
+          <span class="caption-text-en">A Fairytale Beginning</span>
+          <span class="caption-star">✦</span>
+        </div>
+
+        <!-- Wedding Date & Venue Tag -->
+        <div class="wedding-date-tag" data-aos="fade-up" data-aos-delay="480">
+          <span class="wedding-date-text">January 04, 2027</span>
+          <span class="wedding-date-day">Monday • Poruwa at 10:40 AM</span>
+        </div>
+
+        <div class="wedding-venue-pill" data-aos="fade-up" data-aos-delay="540">
+          <i class="ti ti-map-pin" aria-hidden="true"></i>
+          <span>Earl's Regent Hotel, Kandy</span>
+        </div>
+
+        <!-- Scroll Explore Indicator -->
+        <div class="scroll-indicator" data-aos="fade-up" data-aos-delay="620">
+          <span>Turn the Page</span>
+          <i class="ti ti-chevron-down" aria-hidden="true"></i>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           2. INVITATION & PARENTAL BLESSINGS SECTION
+           =================================================================== -->
+      <section class="invitation-section" id="invitation" data-aos="fade-up">
+        <div class="fairytale-divider">
+          <span class="divider-icon">
+            <svg class="divider-flourish-svg" viewBox="0 0 28 24">
+              <path d="M14 2 L16.2 9.8 L24 12 L16.2 14.2 L14 22 L11.8 14.2 L4 12 L11.8 9.8 Z"/>
+            </svg>
+          </span>
+        </div>
+
+        <span class="section-badge">Chapter One</span>
+        <h2 class="section-title-script">Formal Invitation</h2>
+        <p class="section-title-en">With Parental Blessings</p>
+
+        <div class="invitation-card" data-aos="zoom-in" data-aos-delay="150">
+          <!-- Storybook Rose & Crown Crest SVG -->
+          <svg class="storybook-crest-icon" viewBox="0 0 64 64" fill="none">
+            <circle cx="32" cy="34" r="20" stroke="#ECC2D0" stroke-width="1.4" stroke-dasharray="3 3"/>
+            <path d="M20 26 L25 17 L32 23 L39 17 L44 26 Z" fill="#F7E1E8" stroke="#D48DA3" stroke-width="1.3" stroke-linejoin="round"/>
+            <circle cx="25" cy="15.5" r="1.8" fill="#D4B28C"/>
+            <circle cx="32" cy="13" r="2.2" fill="#D48DA3"/>
+            <circle cx="39" cy="15.5" r="1.8" fill="#D4B28C"/>
+            <!-- Heart / Blossom inside crest -->
+            <path d="M32 45 C32 45 21 38 21 32 C21 28.8 23.6 26.8 26.4 26.8 C28.6 26.8 30.6 28 32 29.8 C33.4 28 35.4 26.8 37.6 26.8 C40.4 26.8 43 28.8 43 32 C43 38 32 45 32 45 Z" fill="#ECC2D0" stroke="#8E4A5F" stroke-width="1.2"/>
+          </svg>
+
+          <p class="invitation-intro">
+            With hearts full of love and the warm blessings of our families, we cordially invite you to witness and celebrate the beginning of our forever.
+          </p>
+
+          <!-- TODO: Replace with Dilsara's parents' names -->
+          <div class="family-block" data-aos="fade-right" data-aos-delay="220">
+            <span class="family-title">Parents of Dilsara</span>
+            <p class="family-parents">
+              Mr. [Father's Name] &amp; Mrs. [Mother's Name]
+            </p>
+            <p class="family-relation">
+              ✦ Dilsara ✦
+            </p>
+          </div>
+
+          <div class="family-connector" aria-hidden="true">❦</div>
+
+          <!-- TODO: Replace with Isuru's parents' names -->
+          <div class="family-block" data-aos="fade-left" data-aos-delay="300">
+            <span class="family-title">Parents of Isuru</span>
+            <p class="family-parents">
+              Mr. [Father's Name] &amp; Mrs. [Mother's Name]
+            </p>
+            <p class="family-relation">
+              ✦ Isuru ✦
+            </p>
+          </div>
+
+          <p class="invitation-closing">
+            "Your gracious presence and heartfelt blessings are the greatest gift we could wish for as we write our next chapter together."
+          </p>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           3. FAIRYTALE COUPLE PORTRAIT SECTION
+           =================================================================== -->
+      <section class="portrait-section" id="couple-portrait-section" data-aos="fade-up">
+        <div class="fairytale-divider">
+          <span class="divider-icon">
+            <svg class="divider-flourish-svg" viewBox="0 0 28 24">
+              <path d="M14 2 L16.2 9.8 L24 12 L16.2 14.2 L14 22 L11.8 14.2 L4 12 L11.8 9.8 Z"/>
+            </svg>
+          </span>
+        </div>
+
+        <span class="section-badge">Chapter Two</span>
+        <h2 class="section-title-script">Happily Ever After</h2>
+        <p class="section-title-en">Dilsara &amp; Isuru</p>
+        <p class="section-subtitle">Two hearts, one enchanting story written in the stars</p>
+
+        <!-- Luxury Arched Fairytale Portrait Frame -->
+        <div class="couple-portrait-wrapper" data-aos="zoom-in" data-aos-delay="180">
+          <!-- Top Fairytale Tiara Crest -->
+          <div class="portrait-crown-crest" aria-hidden="true">
+            <svg viewBox="0 0 90 36" fill="none" class="crown-crest-svg">
+              <path d="M45 4 C47 13 53 18 45 28 C37 18 43 13 45 4 Z" fill="url(#blushCrownGrad)" stroke="#8E4A5F" stroke-width="0.6"/>
+              <path d="M45 14 C50 19 58 20 63 29 C54 27 49 23 45 14 Z" fill="url(#blushCrownGrad)" stroke="#8E4A5F" stroke-width="0.6"/>
+              <path d="M45 14 C40 19 32 20 27 29 C36 27 41 23 45 14 Z" fill="url(#blushCrownGrad)" stroke="#8E4A5F" stroke-width="0.6"/>
+              <path d="M61 20 C66 22 74 24 78 30 C70 29 65 26 61 20 Z" fill="url(#blushCrownGrad)" stroke="#8E4A5F" stroke-width="0.5"/>
+              <path d="M29 20 C24 22 16 24 12 30 C20 29 25 26 29 20 Z" fill="url(#blushCrownGrad)" stroke="#8E4A5F" stroke-width="0.5"/>
+              <path d="M10 31 Q45 25 80 31" stroke="#D4B28C" stroke-width="1.8" stroke-linecap="round"/>
+              <circle cx="45" cy="5" r="2.6" fill="#FFFFFF" stroke="#D48DA3" stroke-width="0.9"/>
+              <circle cx="62" cy="19" r="1.9" fill="#FFFFFF" stroke="#D4B28C" stroke-width="0.7"/>
+              <circle cx="28" cy="19" r="1.9" fill="#FFFFFF" stroke="#D4B28C" stroke-width="0.7"/>
+              <circle cx="77" cy="27" r="1.5" fill="#FFFFFF" stroke="#D48DA3" stroke-width="0.6"/>
+              <circle cx="13" cy="27" r="1.5" fill="#FFFFFF" stroke="#D48DA3" stroke-width="0.6"/>
+              <defs>
+                <linearGradient id="blushCrownGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#FFFFFF"/>
+                  <stop offset="48%" stop-color="#ECC2D0"/>
+                  <stop offset="100%" stop-color="#D4B28C"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+
+          <!-- Main Arched Portrait Frame -->
+          <!-- TO ADD YOUR PHOTO: Place couple-portrait.jpg in images/ & public/images/ and uncomment the <img> below -->
+          <div class="couple-portrait-frame" id="couple-portrait-frame" role="button" tabindex="0" title="Click to preview portrait" aria-label="View portrait of Dilsara & Isuru">
+            <div class="couple-portrait-inner">
+              <!-- <img src="./images/couple-portrait.jpg" alt="Dilsara & Isuru - Wedding Portrait" class="couple-portrait-img" id="couple-photo" loading="lazy" /> -->
+              <div class="photo-placeholder-art">
+                <!-- Fairytale Floral Bouquet & Twinkling Stars SVG -->
+                <svg width="118" height="118" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+                  <circle cx="60" cy="60" r="46" stroke="#ECC2D0" stroke-width="1.2" stroke-dasharray="4 4"/>
+                  <circle cx="60" cy="60" r="38" stroke="#E5C8A6" stroke-width="1" opacity="0.8"/>
+                  <!-- Stylized Fairytale Rose -->
+                  <circle cx="60" cy="56" r="18" fill="#F7E1E8"/>
+                  <path d="M60 40 C68 42 74 49 72 58 C70 66 61 70 53 67 C46 64 44 55 48 48 C52 42 58 41 63 45 C67 48 67 55 62 58 C58 61 54 58 55 54 C56 51 60 51 61 54" stroke="#8E4A5F" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+                  <!-- Leaves -->
+                  <path d="M44 68 Q34 64 32 74 Q42 78 48 70 Z" fill="#E5C8A6" opacity="0.7"/>
+                  <path d="M76 68 Q86 64 88 74 Q78 78 72 70 Z" fill="#E5C8A6" opacity="0.7"/>
+                  <!-- Sparkle Stars -->
+                  <path d="M30 34 L31.5 38.5 L36 40 L31.5 41.5 L30 46 L28.5 41.5 L24 40 L28.5 38.5 Z" fill="#D4B28C" class="twinkle-star"/>
+                  <path d="M90 36 L91.2 39.5 L94.8 40.7 L91.2 41.9 L90 45.4 L88.8 41.9 L85.2 40.7 L88.8 39.5 Z" fill="#D48DA3" class="twinkle-star"/>
+                </svg>
+                <span class="placeholder-monogram" style="margin-top: 0.4rem;">Dilsara &amp; Isuru</span>
+                <span class="placeholder-hint">Couple Portrait Frame</span>
+              </div>
+
+              <div class="frame-inner-sheen" aria-hidden="true"></div>
+              <div class="frame-light-shimmer" aria-hidden="true"></div>
+            </div>
+
+            <!-- Bottom Filigree Corners -->
+            <svg class="frame-corner corner-bl" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+              <path d="M4 36 L4 18 C4 18 10 26 18 26 C26 26 34 32 36 36 L18 36 Z" fill="#ECC2D0" opacity="0.85"/>
+              <path d="M6 34 Q6 22 18 22 Q18 34 6 34 Z" stroke="#D4B28C" stroke-width="1.2" fill="none"/>
+              <circle cx="14" cy="28" r="1.5" fill="#FFFFFF"/>
+            </svg>
+
+            <svg class="frame-corner corner-br" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+              <path d="M36 36 L36 18 C36 18 30 26 22 26 C14 26 6 32 4 36 L22 36 Z" fill="#ECC2D0" opacity="0.85"/>
+              <path d="M34 34 Q34 22 22 22 Q22 34 34 34 Z" stroke="#D4B28C" stroke-width="1.2" fill="none"/>
+              <circle cx="26" cy="28" r="1.5" fill="#FFFFFF"/>
+            </svg>
+
+            <span class="tap-zoom-hint" aria-hidden="true">
+              <i class="ti ti-sparkles"></i> Preview
+            </span>
+          </div>
+
+          <div class="fairytale-ribbon">
+            <span class="caption-star">✦</span>
+            <span class="caption-text-en">A Dream Come True</span>
+            <span class="caption-star">✦</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           4. COUNTDOWN TIMER & SAVE THE DATE SECTION
+           =================================================================== -->
+      <section class="countdown-section" id="calendar-anchor" data-aos="fade-up">
+        <div class="fairytale-divider">
+          <span class="divider-icon">
+            <svg class="divider-flourish-svg" viewBox="0 0 28 24">
+              <path d="M14 2 L16.2 9.8 L24 12 L16.2 14.2 L14 22 L11.8 14.2 L4 12 L11.8 9.8 Z"/>
+            </svg>
+          </span>
+        </div>
+
+        <span class="section-badge">Save the Date</span>
+        <h2 class="section-title-script">Counting Down to Forever</h2>
+        <p class="section-title-en">January 04, 2027</p>
+        <p class="section-subtitle">Until the Sacred Poruwa Ceremony • 10:40 AM</p>
+
+        <!-- Dynamic Countdown Grid -->
+        <div class="countdown-grid" data-aos="zoom-in" data-aos-delay="180">
+          <div class="cd-box">
+            <span class="cd-num" id="cd-days">00</span>
+            <span class="cd-label">Days</span>
+          </div>
+          <div class="cd-box">
+            <span class="cd-num" id="cd-hours">00</span>
+            <span class="cd-label">Hours</span>
+          </div>
+          <div class="cd-box">
+            <span class="cd-num" id="cd-mins">00</span>
+            <span class="cd-label">Mins</span>
+          </div>
+          <div class="cd-box">
+            <span class="cd-num" id="cd-secs">00</span>
+            <span class="cd-label">Secs</span>
+          </div>
+        </div>
+
+        <div class="calendar-action-wrap" data-aos="fade-up" data-aos-delay="240">
+          <button type="button" class="btn-calendar" id="btn-download-ics">
+            <i class="ti ti-calendar-heart" aria-hidden="true"></i> Add to Calendar
+          </button>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           5. EVENT TIMELINE & PORUWA CEREMONY SECTION
+           =================================================================== -->
+      <section class="timeline-section" id="timeline" data-aos="fade-up">
+        <div class="fairytale-divider">
+          <span class="divider-icon">
+            <svg class="divider-flourish-svg" viewBox="0 0 28 24">
+              <path d="M14 2 L16.2 9.8 L24 12 L16.2 14.2 L14 22 L11.8 14.2 L4 12 L11.8 9.8 Z"/>
+            </svg>
+          </span>
+        </div>
+
+        <span class="section-badge">Wedding Schedule</span>
+        <h2 class="section-title-script">The Royal Program</h2>
+        <p class="section-title-en">Moments to Treasure</p>
+        <p class="section-subtitle">Monday, January 04, 2027 • Earl's Regent Hotel, Kandy</p>
+
+        <div class="timeline-cards">
+          <!-- TODO: Update Guest Arrival time if different -->
+          <article class="timeline-card" data-aos="fade-left" data-aos-delay="100">
+            <div class="timeline-badge">
+              <i class="ti ti-sparkles" aria-hidden="true"></i>
+            </div>
+            <div class="timeline-info">
+              <div class="timeline-time-row">
+                <span class="timeline-time">10:00 AM</span>
+                <span class="timeline-tag">Welcome</span>
+              </div>
+              <h3 class="timeline-name">Guest Arrival &amp; Welcome</h3>
+              <p class="timeline-desc">
+                Warm welcomes, floral greetings, and light refreshments as loved ones gather in the hills of Kandy.
+              </p>
+            </div>
+          </article>
+
+          <!-- Confirmed Auspicious Time: 10:40 AM Poruwa Ceremony -->
+          <article class="timeline-card highlight" data-aos="fade-right" data-aos-delay="180">
+            <div class="timeline-badge">
+              <i class="ti ti-crown" aria-hidden="true"></i>
+            </div>
+            <div class="timeline-info">
+              <div class="timeline-time-row">
+                <span class="timeline-time">10:40 AM</span>
+                <span class="timeline-tag">Auspicious Time</span>
+              </div>
+              <h3 class="timeline-name">Sacred Poruwa Ceremony</h3>
+              <p class="timeline-desc">
+                The enchanting traditional Poruwa rituals, blessings, exchange of rings, and the tying of the sacred nuptial knot.
+              </p>
+            </div>
+          </article>
+
+          <!-- TODO: Update Reception & Luncheon time if different -->
+          <article class="timeline-card" data-aos="fade-left" data-aos-delay="260">
+            <div class="timeline-badge">
+              <i class="ti ti-glass-champagne" aria-hidden="true"></i>
+            </div>
+            <div class="timeline-info">
+              <div class="timeline-time-row">
+                <span class="timeline-time">12:30 PM</span>
+                <span class="timeline-tag">Celebration</span>
+              </div>
+              <h3 class="timeline-name">Wedding Reception &amp; Luncheon</h3>
+              <p class="timeline-desc">
+                Cake cutting, celebratory toasts, music, and a delightful wedding banquet shared with family and friends.
+              </p>
+            </div>
+          </article>
+
+          <!-- TODO: Update Going Away time when finalized -->
+          <article class="timeline-card" data-aos="fade-right" data-aos-delay="340">
+            <div class="timeline-badge">
+              <i class="ti ti-heart" aria-hidden="true"></i>
+            </div>
+            <div class="timeline-info">
+              <div class="timeline-time-row">
+                <span class="timeline-time">03:30 PM</span>
+                <span class="timeline-tag">Farewell</span>
+              </div>
+              <h3 class="timeline-name">Going Away Ceremony</h3>
+              <p class="timeline-desc">
+                Dilsara &amp; Isuru bid a fond farewell under a shower of blessings to begin their happily ever after.
+              </p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           6. VENUE & LOCATION SECTION (EARL'S REGENT HOTEL, KANDY)
+           =================================================================== -->
+      <section class="venue-section" id="venue" data-aos="fade-up">
+        <div class="fairytale-divider">
+          <span class="divider-icon">
+            <svg class="divider-flourish-svg" viewBox="0 0 28 24">
+              <path d="M14 2 L16.2 9.8 L24 12 L16.2 14.2 L14 22 L11.8 14.2 L4 12 L11.8 9.8 Z"/>
+            </svg>
+          </span>
+        </div>
+
+        <span class="section-badge">The Setting</span>
+        <h2 class="section-title-script">An Enchanted Venue</h2>
+        <p class="section-title-en">Where Our Story Unfolds</p>
+        <p class="section-subtitle">Nestled in the misty, picturesque hills of Kandy</p>
+
+        <div class="venue-card" data-aos="zoom-in" data-aos-delay="150">
+          <div class="venue-palace-icon">
+            <i class="ti ti-building-castle" aria-hidden="true"></i>
+          </div>
+
+          <h3 class="venue-name-en">Earl's Regent Hotel</h3>
+          <p class="venue-address">
+            40/1 Deveni Rajasinghe Mawatha, Kandy, Sri Lanka
+          </p>
+
+          <!-- Venue Showcase Placeholder with Direct Google Maps Link -->
+          <!-- TO ADD VENUE PHOTO: Place venue.jpg in images/ & public/images/ and uncomment the <img> line below -->
+          <a
+            href="https://www.google.com/maps/search/?api=1&query=Earl%27s+Regent+Hotel+Kandy"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="venue-photo-wrapper"
+            id="venue-photo-link"
+            title="Open Earl's Regent Hotel, Kandy on Google Maps"
+            aria-label="Open Earl's Regent Hotel, Kandy on Google Maps"
+          >
+            <!-- <img src="./images/venue.jpg" alt="Earl's Regent Hotel, Kandy" class="venue-photo-img" loading="lazy" /> -->
+            <div class="venue-placeholder-art">
+              <svg class="venue-castle-svg" viewBox="0 0 140 90" fill="none" aria-hidden="true">
+                <!-- Misty Kandy Hills -->
+                <path d="M10 74 Q42 40 74 70 Q105 46 130 74 Z" fill="#F7E1E8" opacity="0.7"/>
+                <!-- Manor / Palace Silhouette -->
+                <rect x="38" y="42" width="64" height="32" rx="2" fill="#FFFFFF" stroke="#D48DA3" stroke-width="1.2"/>
+                <path d="M34 42 L70 22 L106 42 Z" fill="#F3CEDB" stroke="#8E4A5F" stroke-width="1.1"/>
+                <path d="M62 74 V56 C62 51 78 51 78 56 V74 Z" fill="#E7C9A9" opacity="0.75"/>
+                <rect x="46" y="52" width="8" height="10" rx="4" fill="#F7E1E8" stroke="#D48DA3" stroke-width="0.9"/>
+                <rect x="86" y="52" width="8" height="10" rx="4" fill="#F7E1E8" stroke="#D48DA3" stroke-width="0.9"/>
+                <path d="M70 10 L71.5 14 L75.5 15.5 L71.5 17 L70 21 L68.5 17 L64.5 15.5 L68.5 14 Z" fill="#D4B28C"/>
+              </svg>
+              <span class="venue-placeholder-label">Earl's Regent • Kandy</span>
+            </div>
+            <div class="venue-photo-overlay">
+              <span class="venue-photo-tag">
+                <i class="ti ti-building-castle"></i> Earl's Regent
+              </span>
+              <span class="venue-zoom-hint">
+                <i class="ti ti-map-pin"></i> Open in Maps
+              </span>
+            </div>
+          </a>
+
+          <!-- Navigation Action Buttons -->
+          <div class="venue-actions">
+            <a
+              href="https://www.google.com/maps/search/?api=1&query=Earl%27s+Regent+Hotel+Kandy"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-nav-primary"
+            >
+              <i class="ti ti-map-2" aria-hidden="true"></i> Open in Google Maps
+            </a>
+
+            <a
+              href="https://www.google.com/maps/dir/?api=1&destination=Earl%27s+Regent+Hotel+Kandy"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-nav-secondary"
+            >
+              <i class="ti ti-navigation" aria-hidden="true"></i> Get Directions
+            </a>
+
+            <button type="button" class="btn-nav-secondary" id="btn-copy-address">
+              <i class="ti ti-copy" aria-hidden="true"></i> Copy Address
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           7. RSVP & DIRECT CONTACT SECTION
+           =================================================================== -->
+      <section class="rsvp-section" id="rsvp" data-aos="fade-up">
+        <div class="fairytale-divider">
+          <span class="divider-icon">
+            <svg class="divider-flourish-svg" viewBox="0 0 28 24">
+              <path d="M14 2 L16.2 9.8 L24 12 L16.2 14.2 L14 22 L11.8 14.2 L4 12 L11.8 9.8 Z"/>
+            </svg>
+          </span>
+        </div>
+
+        <span class="section-badge">RSVP &amp; Inquiries</span>
+        <h2 class="section-title-script">Be Part of Our Story</h2>
+        <p class="section-title-en">Kindly Confirm Your Attendance</p>
+        <p class="section-subtitle">Your presence will make our fairytale day complete</p>
+
+        <!-- Direct Contact Action Cards -->
+        <!-- TODO: Replace placeholder phone numbers below and in js/app.js (COUPLE_CONFIG) -->
+        <div class="contact-cards-container">
+          <!-- Dilsara -->
+          <div class="contact-card" data-aos="zoom-in" data-aos-delay="100">
+            <div class="contact-person-info">
+              <span class="contact-role">Contact</span>
+              <p class="contact-person-name">Dilsara</p>
+              <a href="tel:+94700000000" class="contact-phone-number">
+                <i class="ti ti-phone-call"></i> +94 7X XXX XXXX
+              </a>
+            </div>
+            <div class="contact-actions">
+              <a href="tel:+94700000000" class="btn-action-icon call" title="Call Dilsara" aria-label="Call Dilsara">
+                <i class="ti ti-phone" aria-hidden="true"></i>
+              </a>
+              <a
+                href="https://wa.me/94700000000?text=Hello%20Dilsara!%20Regarding%20your%20Wedding%20Invitation..."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-action-icon whatsapp"
+                title="WhatsApp Dilsara"
+                aria-label="WhatsApp Dilsara"
+              >
+                <i class="ti ti-brand-whatsapp" aria-hidden="true"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- Isuru -->
+          <div class="contact-card" data-aos="zoom-in" data-aos-delay="180">
+            <div class="contact-person-info">
+              <span class="contact-role">Contact</span>
+              <p class="contact-person-name">Isuru</p>
+              <a href="tel:+94700000000" class="contact-phone-number">
+                <i class="ti ti-phone-call"></i> +94 7X XXX XXXX
+              </a>
+            </div>
+            <div class="contact-actions">
+              <a href="tel:+94700000000" class="btn-action-icon call" title="Call Isuru" aria-label="Call Isuru">
+                <i class="ti ti-phone" aria-hidden="true"></i>
+              </a>
+              <a
+                href="https://wa.me/94700000000?text=Hello%20Isuru!%20Regarding%20your%20Wedding%20Invitation..."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-action-icon whatsapp"
+                title="WhatsApp Isuru"
+                aria-label="WhatsApp Isuru"
+              >
+                <i class="ti ti-brand-whatsapp" aria-hidden="true"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive RSVP Form Box -->
+        <div class="rsvp-form-card" id="rsvp-form-wrap" data-aos="zoom-in" data-aos-delay="220">
+          <form id="rsvp-form" onsubmit="return false;">
+            <div class="form-group">
+              <label class="form-label" for="rsvp-name">
+                Full Name <span>*</span>
+              </label>
+              <input
+                class="form-input"
+                type="text"
+                id="rsvp-name"
+                placeholder="e.g. Mr. & Mrs. Perera"
+                required
+              />
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="rsvp-attending">
+                  Attendance
+                </label>
+                <select class="form-select" id="rsvp-attending">
+                  <option value="Joyfully attending">Joyfully Attending</option>
+                  <option value="Regretfully unable to attend">Regretfully Unable to Attend</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="rsvp-guests">
+                  Number of Guests
+                </label>
+                <select class="form-select" id="rsvp-guests">
+                  <option value="1">1 Guest</option>
+                  <option value="2" selected>2 Guests</option>
+                  <option value="3">3 Guests</option>
+                  <option value="4">4 Guests</option>
+                  <option value="5+">5+ Guests</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="rsvp-msg">
+                Warm Wishes &amp; Blessings
+              </label>
+              <textarea
+                class="form-textarea"
+                id="rsvp-msg"
+                rows="2"
+                placeholder="Leave a fairytale blessing for Dilsara & Isuru..."
+              ></textarea>
+            </div>
+
+            <!-- TODO: Update RSVP response deadline if needed -->
+            <p class="rsvp-deadline-text">
+              ✦ Kindly respond by December 15, 2026 ✦
+            </p>
+
+            <button type="button" class="btn-submit-rsvp" id="submit-rsvp-btn">
+              <i class="ti ti-send" aria-hidden="true"></i> Confirm RSVP
+            </button>
+
+            <!-- Quick WhatsApp RSVP Option -->
+            <div class="rsvp-whatsapp-box">
+              <p class="rsvp-whatsapp-heading">Or Confirm via WhatsApp:</p>
+              <div class="rsvp-whatsapp-buttons">
+                <a href="#" class="btn-rsvp-wa" id="rsvp-whatsapp-dilsara" title="Send confirmation to Dilsara">
+                  <i class="ti ti-brand-whatsapp"></i> Dilsara
+                </a>
+                <a href="#" class="btn-rsvp-wa" id="rsvp-whatsapp-isuru" title="Send confirmation to Isuru">
+                  <i class="ti ti-brand-whatsapp"></i> Isuru
+                </a>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <!-- RSVP Success Confirmation Card -->
+        <div class="rsvp-success-card" id="rsvp-success" role="alert">
+          <span class="success-icon">✦</span>
+          <h3 class="success-title">Thank You So Much!</h3>
+          <p class="success-desc">
+            Your RSVP has been lovingly received.<br />
+            We cannot wait to celebrate our fairytale day with you!
+          </p>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           8. FOOTER SECTION (HAPPILY EVER AFTER)
+           =================================================================== -->
+      <footer class="invitation-footer">
+        <!-- Background Fairytale Starburst Watermark SVG -->
+        <svg class="footer-watermark" viewBox="0 0 200 200" fill="#FFFFFF">
+          <circle cx="100" cy="100" r="88" stroke="#FFFFFF" stroke-width="1.5" fill="none" stroke-dasharray="4 6"/>
+          <path d="M100 18 L112 88 L182 100 L112 112 L100 182 L88 112 L18 100 L88 88 Z" opacity="0.5"/>
+          <circle cx="100" cy="100" r="16" fill="#FFFFFF"/>
+        </svg>
+
+        <p class="footer-blessing">✦ Forever Starts Here ✦</p>
+        <h2 class="footer-title">With Love &amp; Gratitude</h2>
+        <p class="footer-gratitude">
+          Thank you for being a treasured part of our journey and for showering us with your love and blessings as we step into our happily ever after.
+        </p>
+
+        <p class="footer-couple-script">Dilsara &amp; Isuru</p>
+        <p class="footer-couple-sub">January 04, 2027</p>
+
+        <p class="footer-credit">
+          04.01.2027 • Earl's Regent Hotel, Kandy
+        </p>
+        <div class="footer-theme-badge">
+          ✦ A Fairytale Wedding Celebration ✦
+        </div>
+      </footer>
+
+    </main>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-notification" class="toast-msg" role="status" aria-live="polite"></div>
+
+  <!-- Couple Portrait Lightbox Modal -->
+  <div id="portrait-modal" class="portrait-modal" role="dialog" aria-modal="true" aria-label="Dilsara & Isuru Wedding Portrait">
+    <div class="portrait-modal-backdrop" id="modal-backdrop"></div>
+    <div class="portrait-modal-content">
+      <button class="portrait-modal-close" id="modal-close" aria-label="Close portrait preview">
+        <i class="ti ti-x" aria-hidden="true"></i>
+      </button>
+      <div class="modal-frame">
+        <div class="modal-body-surface">
+          <!-- TO ADD YOUR PHOTO: Uncomment the <img> below and remove the placeholder block -->
+          <!-- <img src="./images/couple-portrait.jpg" alt="Dilsara & Isuru - Wedding Portrait Full View" class="modal-couple-img" /> -->
+          <div class="photo-placeholder-art" style="min-height: 360px; border-radius: 12px;">
+            <span class="placeholder-monogram" style="font-size: 40px;">Dilsara &amp; Isuru</span>
+            <p class="section-subtitle" style="margin-top: 0.6rem; max-width: 240px;">
+              Drop your portrait photo in <code>images/couple-portrait.jpg</code> to display it here.
+            </p>
+            <span class="placeholder-hint" style="margin-top: 1rem;">January 04, 2027 • Kandy</span>
+          </div>
+        </div>
+        <div class="modal-caption-bar">
+          <p class="modal-couple-names">Dilsara &amp; Isuru</p>
+          <p class="modal-wedding-date">January 04, 2027 • Earl's Regent Hotel, Kandy</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main JavaScript Application Module -->
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,1808 @@
+/* ==========================================================================
+   DILSARA & ISURU - FAIRYTALE DIGITAL WEDDING INVITATION
+   Pink, Ivory & White Romantic Design System
+   ========================================================================== */
+
+/* --- Design Tokens & Color Palette --- */
+:root {
+  /* Fairytale Pink & Dusty Rose Palette */
+  --rose-deep: #6E3548;
+  --rose-royal: #8E4A5F;
+  --rose-medium: #B66B82;
+  --rose-primary: #D48DA3;
+  --rose-blush: #ECC2D0;
+  --rose-petal: #F7E1E8;
+  --rose-mist: #FDF4F7;
+  --rose-trans: rgba(142, 74, 95, 0.07);
+
+  /* Ivory & Pure White Backgrounds */
+  --white-pure: #FFFFFF;
+  --ivory-light: #FFFDFA;
+  --ivory-base: #FCF8F2;
+  --ivory-cream: #F6EFE6;
+  --ivory-blush: #FAF1F4;
+
+  /* Delicate Champagne-Rose Gold Accents (Fairytale Shimmer) */
+  --champagne-primary: #D4B28C;
+  --champagne-light: #EFE0C8;
+  --champagne-dark: #A6825B;
+  --fairytale-gradient: linear-gradient(135deg, #F8DCE6 0%, #DF9FB3 45%, #D4B28C 100%);
+  --blush-gradient: linear-gradient(135deg, #FFFFFF 0%, #FDF2F6 55%, #F7E2E9 100%);
+  --rose-btn-gradient: linear-gradient(135deg, #A25870 0%, #8E4A5F 60%, #75384B 100%);
+
+  /* Typography Colors */
+  --text-dark: #4A333B;
+  --text-rose: #8E4A5F;
+  --text-rose-soft: #A86479;
+  --text-muted: #846B73;
+  --text-light: #FFFDFA;
+
+  /* Borders & Accents */
+  --border-blush-light: rgba(212, 141, 163, 0.28);
+  --border-blush-medium: rgba(212, 141, 163, 0.55);
+  --border-blush-solid: #D894A9;
+  --border-champagne: rgba(212, 178, 140, 0.45);
+
+  /* Shadows */
+  --shadow-fairytale: 0 14px 36px rgba(142, 74, 95, 0.09), 0 4px 12px rgba(212, 141, 163, 0.14);
+  --shadow-card: 0 8px 24px rgba(142, 74, 95, 0.06);
+  --shadow-blush-glow: 0 0 26px rgba(236, 194, 208, 0.5);
+
+  /* Font Families (Classic English Fairytale Pairing) */
+  --font-display: 'Cinzel', 'Cormorant Garamond', serif;
+  --font-romantic: 'Cormorant Garamond', Georgia, serif;
+  --font-script: 'Great Vibes', cursive;
+  --font-sans: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* --- Base Reset & Typography --- */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+  background-color: #EFE4E8;
+}
+
+body.inv-wrap {
+  font-family: var(--font-romantic);
+  background: linear-gradient(180deg, #F6E9EE 0%, #FAF5F0 50%, #F4E6EB 100%);
+  color: var(--text-dark);
+  min-height: 100vh;
+  line-height: 1.6;
+  overflow-x: hidden;
+  position: relative;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Soft storybook veil overlay */
+body.inv-wrap::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 20% 10%, rgba(236, 194, 208, 0.28), transparent 55%),
+    radial-gradient(circle at 80% 90%, rgba(247, 225, 232, 0.35), transparent 60%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Centered Storybook Card Wrapper on Desktop, Full-Width on Mobile */
+.invitation-shell {
+  max-width: 480px;
+  margin: 0 auto;
+  background: var(--ivory-light);
+  min-height: 100vh;
+  position: relative;
+  z-index: 1;
+  box-shadow: 0 0 60px rgba(142, 74, 95, 0.16), 0 0 1px rgba(212, 141, 163, 0.5);
+  border-left: 1px solid var(--border-blush-light);
+  border-right: 1px solid var(--border-blush-light);
+  overflow: hidden;
+}
+
+/* --- Custom Fairy Sparkle Cursor (Desktop only) --- */
+@media (hover: hover) and (pointer: fine) {
+  body.inv-wrap {
+    cursor: default;
+  }
+  .custom-cursor {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 24px;
+    height: 24px;
+    font-size: 16px;
+    color: var(--rose-primary);
+    pointer-events: none;
+    z-index: 99999;
+    transform: translate(-50%, -50%);
+    transition: transform 0.08s ease-out;
+    filter: drop-shadow(0 0 6px rgba(212, 141, 163, 0.75));
+  }
+}
+@media (hover: none) or (pointer: coarse) {
+  .custom-cursor {
+    display: none !important;
+  }
+}
+
+/* --- Floating System Controls (Music) --- */
+.floating-controls {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  z-index: 1000;
+}
+
+.control-btn {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1.5px solid var(--rose-blush);
+  box-shadow: 0 4px 18px rgba(142, 74, 95, 0.16);
+  color: var(--rose-royal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+  outline: none;
+  text-decoration: none;
+}
+
+.control-btn:hover {
+  transform: scale(1.1);
+  background: var(--rose-royal);
+  color: var(--white-pure);
+  border-color: var(--rose-royal);
+  box-shadow: 0 6px 22px rgba(142, 74, 95, 0.28);
+}
+
+.control-btn.playing {
+  animation: pulse-music 2.2s infinite;
+}
+
+@keyframes pulse-music {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(212, 141, 163, 0.55); }
+  50% { box-shadow: 0 0 0 9px rgba(212, 141, 163, 0); }
+}
+
+/* --- Fairytale Botanical & Star Dividers --- */
+.fairytale-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 1.4rem auto 1.2rem;
+  width: 82%;
+  max-width: 300px;
+  position: relative;
+}
+
+.fairytale-divider::before,
+.fairytale-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--rose-blush), var(--champagne-primary));
+}
+
+.fairytale-divider::after {
+  background: linear-gradient(270deg, transparent, var(--rose-blush), var(--champagne-primary));
+}
+
+.divider-icon {
+  color: var(--rose-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.divider-flourish-svg {
+  width: 28px;
+  height: 24px;
+  fill: var(--rose-primary);
+  filter: drop-shadow(0 1px 3px rgba(212, 141, 163, 0.35));
+}
+
+/* Section Header Typography */
+.section-badge {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 3.5px;
+  text-transform: uppercase;
+  color: var(--rose-medium);
+  margin-bottom: 0.35rem;
+}
+
+.section-title-script {
+  font-family: var(--font-script);
+  font-size: 36px;
+  font-weight: 400;
+  color: var(--rose-royal);
+  line-height: 1.15;
+  letter-spacing: 0.5px;
+}
+
+.section-title-en {
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--champagne-dark);
+  margin-top: 0.15rem;
+}
+
+.section-subtitle {
+  font-size: 15px;
+  font-style: italic;
+  color: var(--text-muted);
+  margin-top: 0.35rem;
+}
+
+/* ==========================================================================
+   1. HERO SECTION (ONCE UPON A TIME)
+   ========================================================================== */
+.hero {
+  position: relative;
+  text-align: center;
+  padding: 3.4rem 1.5rem 2.4rem;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 18%, #FFFFFF 0%, #FDF5F8 52%, #FAF1EB 100%);
+  border-bottom: 1px solid var(--border-blush-light);
+}
+
+/* Soft storybook floral corner SVG flourishes */
+.corner-flourish {
+  position: absolute;
+  width: 110px;
+  height: 110px;
+  pointer-events: none;
+  opacity: 0.65;
+  color: var(--rose-blush);
+}
+
+.corner-flourish.top-left { top: 0; left: 0; }
+.corner-flourish.top-right { top: 0; right: 0; transform: scaleX(-1); }
+
+.storybook-epigraph {
+  font-family: var(--font-display);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 3.5px;
+  color: var(--rose-royal);
+  text-transform: uppercase;
+  margin-bottom: 0.45rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.storybook-epigraph span {
+  color: var(--champagne-primary);
+  font-size: 11px;
+}
+
+.storybook-sub {
+  font-family: var(--font-romantic);
+  font-size: 15.5px;
+  font-style: italic;
+  letter-spacing: 0.5px;
+  color: var(--text-muted);
+  margin-bottom: 1.1rem;
+}
+
+/* Couple Names Display */
+.hero-names-wrap {
+  margin: 0.6rem 0 1.4rem;
+}
+
+.couple-names-script {
+  font-family: var(--font-script);
+  font-size: 56px;
+  font-weight: 400;
+  color: var(--rose-royal);
+  line-height: 1.12;
+  text-shadow: 0 2px 14px rgba(236, 194, 208, 0.55);
+}
+
+.names-ampersand {
+  font-family: var(--font-romantic);
+  font-style: italic;
+  font-size: 36px;
+  color: var(--champagne-dark);
+  display: inline-block;
+  margin: 0 6px;
+  vertical-align: middle;
+}
+
+.couple-names-sub {
+  font-family: var(--font-display);
+  font-size: 11.5px;
+  letter-spacing: 4.5px;
+  text-transform: uppercase;
+  color: var(--rose-medium);
+  font-weight: 600;
+  margin-top: 0.35rem;
+}
+
+/* ==========================================================================
+   HERO FAIRYTALE PHOTO PLACEHOLDER FRAME
+   ========================================================================== */
+.hero-frame-outer {
+  position: relative;
+  width: 268px;
+  max-width: 82vw;
+  aspect-ratio: 4 / 4.4;
+  margin: 1.2rem auto 1.4rem;
+  border-radius: 140px 140px 26px 26px;
+  padding: 7px;
+  background: linear-gradient(145deg, #FFFFFF 0%, #F3CEDB 30%, #E7C9A9 62%, #FFFFFF 100%);
+  box-shadow:
+    0 18px 42px rgba(142, 74, 95, 0.14),
+    0 4px 16px rgba(236, 194, 208, 0.4),
+    inset 0 1px 2px rgba(255, 255, 255, 0.9);
+  transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.45s ease;
+}
+
+.hero-frame-outer:hover {
+  transform: translateY(-3px) scale(1.015);
+  box-shadow:
+    0 24px 52px rgba(142, 74, 95, 0.19),
+    0 6px 22px rgba(236, 194, 208, 0.55);
+}
+
+.hero-frame-inner {
+  width: 100%;
+  height: 100%;
+  border-radius: 133px 133px 20px 20px;
+  overflow: hidden;
+  border: 2px solid var(--white-pure);
+  position: relative;
+  background: radial-gradient(circle at 50% 35%, #FFFFFF 0%, #FDF2F6 58%, #F6E6EC 100%);
+  box-shadow: inset 0 0 24px rgba(182, 107, 130, 0.14);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-frame-inner img.couple-hero-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Elegant Fairytale Illustration Placeholder Content */
+.photo-placeholder-art {
+  width: 100%;
+  height: 100%;
+  padding: 1.6rem 1.2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  position: relative;
+  background:
+    radial-gradient(circle at 50% 30%, rgba(255, 255, 255, 0.95) 0%, rgba(253, 240, 245, 0.9) 60%, rgba(246, 232, 224, 0.95) 100%);
+}
+
+.photo-placeholder-art::before {
+  content: '';
+  position: absolute;
+  inset: 10px;
+  border: 1px dashed rgba(212, 141, 163, 0.45);
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.placeholder-castle-svg {
+  width: 128px;
+  height: 128px;
+  margin-bottom: 0.6rem;
+  filter: drop-shadow(0 6px 14px rgba(182, 107, 130, 0.18));
+}
+
+.placeholder-monogram {
+  font-family: var(--font-script);
+  font-size: 32px;
+  color: var(--rose-royal);
+  line-height: 1.1;
+}
+
+.placeholder-hint {
+  margin-top: 0.45rem;
+  font-family: var(--font-sans);
+  font-size: 9.5px;
+  font-weight: 500;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid var(--border-blush-light);
+  padding: 4px 12px;
+  border-radius: 20px;
+}
+
+/* Romantic Caption Ribbon */
+.fairytale-ribbon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 0.9rem;
+  padding: 6px 20px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.96), rgba(253, 244, 247, 0.96));
+  border: 1px solid var(--border-blush-medium);
+  border-radius: 24px;
+  box-shadow: 0 4px 16px rgba(142, 74, 95, 0.06);
+  max-width: 92%;
+}
+
+.hero-caption-badge {
+  margin: 0 auto 1.2rem;
+}
+
+.caption-star {
+  color: var(--champagne-primary);
+  font-size: 11px;
+}
+
+.caption-text-en {
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--rose-royal);
+}
+
+/* Wedding Date Pill */
+.wedding-date-tag {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 0.35rem;
+  padding: 11px 28px;
+  background: var(--white-pure);
+  border: 1px solid var(--border-blush-medium);
+  border-radius: 32px;
+  box-shadow: var(--shadow-card);
+}
+
+.wedding-date-text {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 2.2px;
+  color: var(--rose-royal);
+}
+
+.wedding-date-day {
+  font-family: var(--font-romantic);
+  font-size: 14px;
+  font-style: italic;
+  font-weight: 600;
+  color: var(--champagne-dark);
+  margin-top: 1px;
+}
+
+.wedding-venue-pill {
+  margin-top: 0.8rem;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  letter-spacing: 1.4px;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+
+.wedding-venue-pill i {
+  color: var(--rose-primary);
+  font-size: 14px;
+}
+
+/* ==========================================================================
+   2. INVITATION & PARENTAL BLESSINGS SECTION
+   ========================================================================== */
+.invitation-section {
+  padding: 2.4rem 1.4rem;
+  background: var(--white-pure);
+  text-align: center;
+}
+
+.invitation-card {
+  background: linear-gradient(180deg, #FFFFFF 0%, #FFFDFA 60%, #FDF6F8 100%);
+  border: 1.5px solid var(--rose-blush);
+  border-radius: 20px;
+  padding: 2.2rem 1.5rem;
+  position: relative;
+  box-shadow: var(--shadow-fairytale);
+  margin-top: 1.2rem;
+}
+
+.invitation-card::before {
+  content: '';
+  position: absolute;
+  inset: 7px;
+  border: 1px solid rgba(212, 178, 140, 0.38);
+  border-radius: 14px;
+  pointer-events: none;
+}
+
+.storybook-crest-icon {
+  width: 52px;
+  height: 52px;
+  margin: 0 auto 0.8rem;
+  color: var(--rose-primary);
+  display: block;
+}
+
+.invitation-intro {
+  font-family: var(--font-romantic);
+  font-size: 16.5px;
+  font-style: italic;
+  color: var(--text-muted);
+  line-height: 1.65;
+  margin-bottom: 1.4rem;
+}
+
+.family-block {
+  margin: 1rem 0;
+  padding: 1.05rem 1rem;
+  background: var(--white-pure);
+  border-radius: 14px;
+  border: 1px solid var(--border-blush-light);
+  border-left: 3px solid var(--rose-primary);
+  box-shadow: 0 4px 14px rgba(142, 74, 95, 0.04);
+}
+
+.family-title {
+  display: block;
+  font-family: var(--font-sans);
+  font-size: 9.5px;
+  letter-spacing: 2.4px;
+  text-transform: uppercase;
+  color: var(--champagne-dark);
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+}
+
+.family-parents {
+  font-family: var(--font-romantic);
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--rose-royal);
+  line-height: 1.45;
+}
+
+.family-relation {
+  font-family: var(--font-sans);
+  font-size: 10px;
+  color: var(--rose-medium);
+  text-transform: uppercase;
+  letter-spacing: 1.8px;
+  margin-top: 0.45rem;
+  font-weight: 600;
+}
+
+.family-connector {
+  color: var(--rose-primary);
+  font-size: 18px;
+  margin: 0.3rem 0;
+}
+
+.invitation-closing {
+  font-family: var(--font-romantic);
+  font-size: 15.5px;
+  font-style: italic;
+  color: var(--rose-royal);
+  margin-top: 1.3rem;
+  line-height: 1.6;
+}
+
+/* ==========================================================================
+   3. FAIRYTALE COUPLE PORTRAIT SECTION (ARCHED PLACEHOLDER FRAME)
+   ========================================================================== */
+.portrait-section {
+  padding: 2.4rem 1.4rem;
+  text-align: center;
+  background: linear-gradient(180deg, #FDF6F8 0%, #FCF9F4 100%);
+  border-top: 1px solid var(--border-blush-light);
+}
+
+.couple-portrait-wrapper {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 1.5rem auto 0.6rem;
+  width: 100%;
+  max-width: 320px;
+}
+
+/* Top Fairytale Tiara / Floral Crest */
+.portrait-crown-crest {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  margin-bottom: -12px;
+  z-index: 5;
+  filter: drop-shadow(0 3px 8px rgba(182, 107, 130, 0.28));
+  transition: transform 0.4s ease;
+}
+
+.crown-crest-svg {
+  width: 86px;
+  height: 34px;
+  overflow: visible;
+}
+
+.couple-portrait-wrapper:hover .portrait-crown-crest {
+  transform: translateY(-2px) scale(1.05);
+}
+
+/* Main Arched Fairytale Frame */
+.couple-portrait-frame {
+  position: relative;
+  width: 290px;
+  height: 375px;
+  border-radius: 145px 145px 24px 24px;
+  padding: 7px;
+  background: linear-gradient(135deg, #FFFFFF 0%, #F2C9D7 28%, #E5C8A6 56%, #FADDE7 80%, #FFFFFF 100%);
+  box-shadow:
+    0 18px 46px rgba(142, 74, 95, 0.16),
+    0 4px 16px rgba(236, 194, 208, 0.4),
+    inset 0 1px 2px rgba(255, 255, 255, 0.9);
+  cursor: pointer;
+  transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.5s ease;
+  user-select: none;
+}
+
+.couple-portrait-frame:hover {
+  transform: translateY(-4px) scale(1.015);
+  box-shadow:
+    0 24px 56px rgba(142, 74, 95, 0.22),
+    0 8px 26px rgba(236, 194, 208, 0.55);
+}
+
+.couple-portrait-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 138px 138px 17px 17px;
+  overflow: hidden;
+  background: var(--white-pure);
+  border: 2.5px solid var(--white-pure);
+  box-shadow:
+    inset 0 0 0 1px rgba(212, 141, 163, 0.35),
+    inset 0 0 24px rgba(236, 194, 208, 0.25);
+}
+
+.couple-portrait-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  display: block;
+  transition: transform 0.7s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.couple-portrait-frame:hover .couple-portrait-img {
+  transform: scale(1.05);
+}
+
+.frame-inner-sheen {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 30%, transparent 60%, rgba(182, 107, 130, 0.12) 100%);
+}
+
+.frame-light-shimmer {
+  position: absolute;
+  inset: -100%;
+  background: linear-gradient(
+    115deg,
+    transparent 38%,
+    rgba(255, 255, 255, 0.45) 50%,
+    transparent 62%
+  );
+  transform: rotate(-20deg) translateX(-100%);
+  animation: frameShimmerSweep 7s infinite ease-in-out;
+  pointer-events: none;
+}
+
+@keyframes frameShimmerSweep {
+  0% { transform: rotate(-20deg) translateX(-120%); }
+  25%, 100% { transform: rotate(-20deg) translateX(120%); }
+}
+
+.frame-corner {
+  position: absolute;
+  width: 34px;
+  height: 34px;
+  pointer-events: none;
+  z-index: 4;
+  filter: drop-shadow(0 2px 4px rgba(142, 74, 95, 0.2));
+}
+
+.frame-corner.corner-bl { bottom: 6px; left: 6px; }
+.frame-corner.corner-br { bottom: 6px; right: 6px; }
+
+.tap-zoom-hint {
+  position: absolute;
+  bottom: 14px;
+  right: 14px;
+  background: rgba(142, 74, 95, 0.84);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  color: var(--white-pure);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: 20px;
+  padding: 4px 11px;
+  font-family: var(--font-sans);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  opacity: 0.9;
+  box-shadow: 0 4px 12px rgba(142, 74, 95, 0.2);
+  transition: opacity 0.3s ease, transform 0.3s ease, background 0.3s ease;
+  z-index: 5;
+}
+
+.couple-portrait-frame:hover .tap-zoom-hint {
+  opacity: 1;
+  transform: translateY(-2px);
+  background: var(--rose-royal);
+}
+
+/* Lightbox Modal */
+.portrait-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 100000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.4s ease, visibility 0.4s ease;
+  padding: 1.5rem;
+}
+
+.portrait-modal.is-active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.portrait-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(74, 41, 53, 0.82);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.portrait-modal-content {
+  position: relative;
+  z-index: 2;
+  max-width: 420px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: modalScaleUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes modalScaleUp {
+  from { transform: scale(0.92); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.portrait-modal-close {
+  position: absolute;
+  top: -46px;
+  right: 0;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.22);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  color: var(--white-pure);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.portrait-modal-close:hover {
+  background: var(--rose-royal);
+  transform: rotate(90deg);
+}
+
+.modal-frame {
+  width: 100%;
+  border-radius: 20px;
+  padding: 8px;
+  background: linear-gradient(135deg, #FFFFFF, #F2C9D7, #E6CAA8, #FFFFFF);
+  box-shadow: 0 25px 60px rgba(74, 41, 53, 0.45);
+}
+
+.modal-body-surface {
+  width: 100%;
+  min-height: 360px;
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--ivory-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-couple-img {
+  width: 100%;
+  height: auto;
+  max-height: 70vh;
+  object-fit: contain;
+  display: block;
+}
+
+.modal-caption-bar {
+  text-align: center;
+  padding: 0.9rem 0.5rem 0.35rem;
+}
+
+.modal-couple-names {
+  font-family: var(--font-script);
+  font-size: 28px;
+  color: var(--rose-deep);
+  line-height: 1.1;
+}
+
+.modal-wedding-date {
+  font-family: var(--font-display);
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--rose-royal);
+  margin-top: 2px;
+}
+
+/* ==========================================================================
+   4. COUNTDOWN SECTION
+   ========================================================================== */
+.countdown-section {
+  padding: 2.4rem 1.4rem;
+  text-align: center;
+  background: radial-gradient(circle at 50% 45%, #FFFFFF 0%, #FDF2F6 60%, #F7EAEF 100%);
+  border-top: 1px solid var(--border-blush-light);
+  border-bottom: 1px solid var(--border-blush-light);
+}
+
+.countdown-grid {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin: 1.6rem auto 1.5rem;
+  max-width: 390px;
+}
+
+.cd-box {
+  flex: 1;
+  background: var(--white-pure);
+  color: var(--rose-royal);
+  border-radius: 16px;
+  padding: 14px 6px 10px;
+  text-align: center;
+  border: 1.5px solid var(--rose-blush);
+  box-shadow: 0 10px 24px rgba(142, 74, 95, 0.09);
+  position: relative;
+  overflow: hidden;
+}
+
+.cd-box::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 45%;
+  background: linear-gradient(to bottom, rgba(247, 225, 232, 0.35), transparent);
+  pointer-events: none;
+}
+
+.cd-num {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1;
+  display: block;
+  color: var(--rose-royal);
+}
+
+.cd-label {
+  font-family: var(--font-sans);
+  font-size: 8.5px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--champagne-dark);
+  display: block;
+  margin-top: 6px;
+  font-weight: 600;
+}
+
+.calendar-action-wrap {
+  margin-top: 0.6rem;
+  display: flex;
+  justify-content: center;
+}
+
+.btn-calendar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: var(--rose-btn-gradient);
+  color: var(--white-pure);
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  padding: 12px 24px;
+  border-radius: 30px;
+  text-decoration: none;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  box-shadow: 0 8px 22px rgba(142, 74, 95, 0.24);
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.btn-calendar:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 26px rgba(142, 74, 95, 0.32);
+  filter: brightness(1.06);
+}
+
+.btn-calendar i {
+  font-size: 16px;
+}
+
+/* ==========================================================================
+   5. EVENT TIMELINE SECTION
+   ========================================================================== */
+.timeline-section {
+  padding: 2.4rem 1.4rem;
+  text-align: center;
+  background: var(--white-pure);
+}
+
+.timeline-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 1.6rem auto 0;
+  max-width: 420px;
+  position: relative;
+}
+
+.timeline-cards::before {
+  content: '';
+  position: absolute;
+  top: 26px;
+  bottom: 26px;
+  left: 39px;
+  width: 2px;
+  background: linear-gradient(to bottom, var(--rose-blush), var(--rose-primary), var(--champagne-primary));
+  opacity: 0.45;
+  z-index: 0;
+}
+
+.timeline-card {
+  background: var(--ivory-light);
+  border: 1px solid var(--border-blush-light);
+  border-radius: 16px;
+  padding: 16px 18px;
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  text-align: left;
+  box-shadow: var(--shadow-card);
+  position: relative;
+  z-index: 1;
+  transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.timeline-card:hover {
+  transform: translateX(4px);
+  border-color: var(--rose-primary);
+  box-shadow: var(--shadow-fairytale);
+}
+
+.timeline-card.highlight {
+  border: 1.5px solid var(--rose-primary);
+  background: linear-gradient(135deg, #FFFFFF 0%, #FDF2F6 100%);
+  box-shadow: 0 10px 28px rgba(212, 141, 163, 0.22);
+}
+
+.timeline-badge {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--white-pure);
+  color: var(--rose-royal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 20px;
+  border: 1.5px solid var(--rose-blush);
+  box-shadow: 0 4px 12px rgba(142, 74, 95, 0.12);
+}
+
+.timeline-card.highlight .timeline-badge {
+  background: var(--rose-btn-gradient);
+  color: var(--white-pure);
+  border-color: var(--rose-blush);
+}
+
+.timeline-info {
+  flex: 1;
+}
+
+.timeline-time-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 3px;
+}
+
+.timeline-time {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--rose-royal);
+  letter-spacing: 0.5px;
+}
+
+.timeline-tag {
+  font-family: var(--font-sans);
+  font-size: 8.5px;
+  font-weight: 600;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  background: var(--rose-mist);
+  color: var(--rose-royal);
+  padding: 3px 8px;
+  border-radius: 12px;
+  border: 1px solid var(--border-blush-light);
+}
+
+.timeline-card.highlight .timeline-tag {
+  background: var(--rose-royal);
+  color: var(--white-pure);
+  border-color: transparent;
+}
+
+.timeline-name {
+  font-family: var(--font-display);
+  font-size: 14.5px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: var(--text-dark);
+  line-height: 1.35;
+}
+
+.timeline-desc {
+  font-size: 14px;
+  color: var(--text-muted);
+  margin-top: 4px;
+  line-height: 1.45;
+}
+
+/* ==========================================================================
+   6. VENUE & NAVIGATION SECTION
+   ========================================================================== */
+.venue-section {
+  padding: 2.4rem 1.4rem;
+  text-align: center;
+  background: linear-gradient(180deg, #FAF3F6 0%, #FCF8F2 100%);
+  border-top: 1px solid var(--border-blush-light);
+  border-bottom: 1px solid var(--border-blush-light);
+}
+
+.venue-card {
+  background: var(--white-pure);
+  border: 1.5px solid var(--rose-blush);
+  border-radius: 20px;
+  padding: 1.8rem 1.4rem;
+  margin-top: 1.4rem;
+  box-shadow: var(--shadow-fairytale);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.venue-palace-icon {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: var(--rose-mist);
+  border: 1.5px solid var(--rose-blush);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 1rem;
+  color: var(--rose-royal);
+  font-size: 26px;
+}
+
+.venue-name-en {
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--rose-royal);
+}
+
+.venue-address {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 0.55rem;
+  line-height: 1.55;
+}
+
+/* Venue Placeholder Showcase */
+.venue-photo-wrapper {
+  display: block;
+  margin: 1.25rem auto 1.4rem;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1.5px solid var(--rose-blush);
+  box-shadow: 0 8px 24px rgba(142, 74, 95, 0.1);
+  height: 215px;
+  position: relative;
+  background: linear-gradient(145deg, #FFFFFF 0%, #FDF2F6 55%, #F5EAE1 100%);
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.4s ease, border-color 0.4s ease;
+}
+
+.venue-photo-wrapper:hover {
+  transform: translateY(-3px) scale(1.01);
+  box-shadow: 0 14px 34px rgba(142, 74, 95, 0.18);
+  border-color: var(--rose-primary);
+}
+
+.venue-photo-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.venue-placeholder-art {
+  width: 100%;
+  height: 100%;
+  padding: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.venue-placeholder-art::before {
+  content: '';
+  position: absolute;
+  inset: 9px;
+  border: 1px dashed rgba(212, 141, 163, 0.45);
+  border-radius: 10px;
+  pointer-events: none;
+}
+
+.venue-castle-svg {
+  width: 120px;
+  height: 82px;
+  margin-bottom: 0.35rem;
+}
+
+.venue-placeholder-label {
+  font-family: var(--font-romantic);
+  font-size: 16px;
+  font-style: italic;
+  color: var(--rose-royal);
+}
+
+.venue-photo-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 55%, rgba(110, 53, 72, 0.18) 100%);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding: 10px 12px;
+  pointer-events: none;
+}
+
+.venue-photo-tag,
+.venue-zoom-hint {
+  font-family: var(--font-sans);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.6px;
+  color: var(--rose-royal);
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(4px);
+  padding: 4px 10px;
+  border-radius: 14px;
+  border: 1px solid var(--border-blush-medium);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.venue-photo-tag i,
+.venue-zoom-hint i {
+  color: var(--rose-medium);
+}
+
+.venue-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 1rem;
+}
+
+.btn-nav-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--rose-btn-gradient);
+  color: var(--white-pure);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  padding: 11px 20px;
+  border-radius: 25px;
+  text-decoration: none;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  box-shadow: 0 6px 18px rgba(142, 74, 95, 0.22);
+  transition: all 0.3s ease;
+}
+
+.btn-nav-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(142, 74, 95, 0.32);
+  filter: brightness(1.06);
+}
+
+.btn-nav-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--white-pure);
+  color: var(--rose-royal);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  padding: 11px 18px;
+  border-radius: 25px;
+  text-decoration: none;
+  border: 1px solid var(--border-blush-medium);
+  box-shadow: var(--shadow-card);
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.btn-nav-secondary:hover {
+  background: var(--rose-mist);
+  border-color: var(--rose-primary);
+  transform: translateY(-2px);
+}
+
+/* ==========================================================================
+   7. RSVP & CONTACT SECTION
+   ========================================================================== */
+.rsvp-section {
+  padding: 2.4rem 1.4rem;
+  text-align: center;
+  background: var(--white-pure);
+}
+
+.contact-cards-container {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 1.4rem auto 1.6rem;
+  max-width: 420px;
+}
+
+.contact-card {
+  background: var(--ivory-light);
+  border: 1px solid var(--border-blush-medium);
+  border-radius: 16px;
+  padding: 16px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: var(--shadow-card);
+  transition: all 0.3s ease;
+}
+
+.contact-card:hover {
+  border-color: var(--rose-primary);
+  box-shadow: var(--shadow-fairytale);
+}
+
+.contact-person-info {
+  text-align: left;
+}
+
+.contact-role {
+  font-family: var(--font-sans);
+  font-size: 9px;
+  letter-spacing: 2.2px;
+  text-transform: uppercase;
+  color: var(--champagne-dark);
+  font-weight: 600;
+}
+
+.contact-person-name {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--rose-royal);
+  margin-top: 2px;
+}
+
+.contact-phone-number {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  color: var(--text-muted);
+  font-weight: 600;
+  margin-top: 3px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.contact-phone-number:hover {
+  color: var(--rose-royal);
+  text-decoration: underline;
+}
+
+.contact-phone-number i {
+  font-size: 14px;
+  color: var(--rose-primary);
+}
+
+.contact-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.btn-action-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  font-size: 18px;
+  transition: all 0.25s ease;
+}
+
+.btn-action-icon.call {
+  background: var(--rose-royal);
+  color: var(--white-pure);
+  border: 1px solid var(--rose-blush);
+}
+
+.btn-action-icon.call:hover {
+  transform: scale(1.1);
+  background: var(--rose-deep);
+}
+
+.btn-action-icon.whatsapp {
+  background: #25D366;
+  color: var(--white-pure);
+  border: 1px solid #20BA5C;
+}
+
+.btn-action-icon.whatsapp:hover {
+  transform: scale(1.1);
+  background: #1EBE5D;
+}
+
+/* RSVP Form Card */
+.rsvp-form-card {
+  background: linear-gradient(180deg, #FFFFFF 0%, #FDF7F9 100%);
+  border: 1.5px solid var(--rose-blush);
+  border-radius: 20px;
+  padding: 1.8rem 1.4rem;
+  margin: 1.2rem auto 0;
+  max-width: 420px;
+  text-align: left;
+  box-shadow: var(--shadow-fairytale);
+  position: relative;
+}
+
+.form-group {
+  margin-bottom: 1.1rem;
+}
+
+.form-label {
+  font-family: var(--font-sans);
+  font-size: 9.5px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--rose-royal);
+  font-weight: 600;
+  margin-bottom: 6px;
+  display: block;
+}
+
+.form-label span {
+  color: #C95B7A;
+}
+
+.form-input,
+.form-select,
+.form-textarea {
+  width: 100%;
+  border: 1px solid var(--border-blush-medium);
+  background: var(--white-pure);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  color: var(--text-dark);
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-input:focus,
+.form-select:focus,
+.form-textarea:focus {
+  border-color: var(--rose-primary);
+  box-shadow: 0 0 0 3px rgba(236, 194, 208, 0.45);
+}
+
+.form-row {
+  display: flex;
+  gap: 12px;
+}
+
+.form-row > div {
+  flex: 1;
+}
+
+.form-textarea {
+  resize: vertical;
+  min-height: 68px;
+}
+
+.rsvp-deadline-text {
+  text-align: center;
+  font-family: var(--font-romantic);
+  font-size: 14.5px;
+  font-style: italic;
+  color: var(--rose-medium);
+  margin-bottom: 1rem;
+}
+
+.btn-submit-rsvp {
+  width: 100%;
+  background: var(--rose-btn-gradient);
+  color: var(--white-pure);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 30px;
+  padding: 13px;
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 8px 22px rgba(142, 74, 95, 0.24);
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.btn-submit-rsvp:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 26px rgba(142, 74, 95, 0.34);
+  filter: brightness(1.06);
+}
+
+.rsvp-whatsapp-box {
+  margin-top: 1.1rem;
+  padding-top: 0.9rem;
+  border-top: 1px dashed rgba(212, 141, 163, 0.45);
+  text-align: center;
+}
+
+.rsvp-whatsapp-heading {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  color: var(--text-muted);
+  font-weight: 600;
+  letter-spacing: 0.8px;
+  margin-bottom: 9px;
+  text-transform: uppercase;
+}
+
+.rsvp-whatsapp-buttons {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+
+.btn-rsvp-wa {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: #25D366;
+  color: var(--white-pure);
+  padding: 9px 12px;
+  border-radius: 22px;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-decoration: none;
+  box-shadow: 0 3px 10px rgba(37, 211, 102, 0.22);
+  transition: all 0.25s ease;
+}
+
+.btn-rsvp-wa:hover {
+  background: #1EBE5D;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 14px rgba(37, 211, 102, 0.32);
+}
+
+.btn-rsvp-wa i {
+  font-size: 16px;
+}
+
+.rsvp-success-card {
+  display: none;
+  background: linear-gradient(135deg, #FFFFFF 0%, #FDF2F6 100%);
+  border: 1.5px solid var(--rose-blush);
+  border-radius: 20px;
+  padding: 2rem 1.5rem;
+  text-align: center;
+  box-shadow: var(--shadow-fairytale);
+  margin-top: 1.2rem;
+}
+
+.success-icon {
+  font-size: 38px;
+  margin-bottom: 0.5rem;
+  display: block;
+  color: var(--rose-primary);
+  animation: bounce-gentle 2s infinite;
+}
+
+.success-title {
+  font-family: var(--font-script);
+  font-size: 34px;
+  color: var(--rose-royal);
+}
+
+.success-desc {
+  font-family: var(--font-romantic);
+  font-size: 16px;
+  font-style: italic;
+  color: var(--text-dark);
+  margin-top: 0.45rem;
+}
+
+/* ==========================================================================
+   8. FOOTER SECTION (HAPPILY EVER AFTER)
+   ========================================================================== */
+.invitation-footer {
+  background: linear-gradient(180deg, #7A3D52 0%, #5B2B3C 100%);
+  padding: 3.2rem 1.5rem 2.6rem;
+  text-align: center;
+  color: var(--ivory-light);
+  position: relative;
+  overflow: hidden;
+  border-top: 2px solid var(--rose-blush);
+}
+
+.footer-watermark {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  opacity: 0.08;
+  pointer-events: none;
+  width: 280px;
+  height: 280px;
+}
+
+.footer-blessing {
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 3.5px;
+  text-transform: uppercase;
+  color: var(--rose-petal);
+  margin-bottom: 0.45rem;
+}
+
+.footer-title {
+  font-family: var(--font-script);
+  font-size: 42px;
+  font-weight: 400;
+  color: var(--white-pure);
+  margin-bottom: 0.5rem;
+}
+
+.footer-gratitude {
+  font-family: var(--font-romantic);
+  font-size: 15.5px;
+  font-style: italic;
+  color: #F7E8ED;
+  max-width: 340px;
+  margin: 0 auto 1.5rem;
+  line-height: 1.65;
+}
+
+.footer-couple-script {
+  font-family: var(--font-script);
+  font-size: 34px;
+  color: var(--white-pure);
+  line-height: 1.1;
+}
+
+.footer-couple-sub {
+  font-family: var(--font-display);
+  font-size: 11px;
+  letter-spacing: 3.5px;
+  text-transform: uppercase;
+  color: var(--rose-blush);
+  margin-top: 4px;
+}
+
+.footer-credit {
+  margin-top: 1.9rem;
+  font-family: var(--font-sans);
+  font-size: 10px;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.footer-theme-badge {
+  display: inline-block;
+  margin-top: 1rem;
+  font-family: var(--font-display);
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: 2.5px;
+  color: var(--rose-petal);
+  padding: 5px 16px;
+  border: 1px solid rgba(247, 225, 232, 0.38);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.08);
+  max-width: 92%;
+}
+
+/* --- TOAST NOTIFICATION --- */
+.toast-msg {
+  position: fixed;
+  bottom: 25px;
+  left: 50%;
+  transform: translateX(-50%) translateY(100px);
+  background: var(--rose-royal);
+  color: var(--white-pure);
+  padding: 11px 22px;
+  border-radius: 26px;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.8px;
+  border: 1px solid var(--rose-blush);
+  box-shadow: 0 10px 26px rgba(91, 43, 60, 0.3);
+  z-index: 10000;
+  opacity: 0;
+  transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.toast-msg.show {
+  transform: translateX(-50%) translateY(0);
+  opacity: 1;
+}
+
+/* --- RESPONSIVENESS --- */
+@media (max-width: 480px) {
+  .couple-names-script {
+    font-size: 48px;
+  }
+  .couple-portrait-frame {
+    width: 270px;
+    height: 350px;
+    border-radius: 135px 135px 22px 22px;
+  }
+  .couple-portrait-inner {
+    border-radius: 128px 128px 16px 16px;
+  }
+}
+
+@media (max-width: 360px) {
+  .couple-names-script { font-size: 42px; }
+  .hero-frame-outer { width: 220px; }
+  .fairytale-ribbon {
+    padding: 5px 12px;
+    gap: 5px;
+    max-width: 95%;
+  }
+  .caption-text-en {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+  }
+  .couple-portrait-frame {
+    width: 240px;
+    height: 315px;
+    border-radius: 120px 120px 18px 18px;
+  }
+  .couple-portrait-inner {
+    border-radius: 114px 114px 13px 13px;
+  }
+  .cd-num { font-size: 24px; }
+  .cd-box { padding: 10px 4px 8px; }
+  .form-row { flex-direction: column; gap: 0; }
+}
