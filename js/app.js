@@ -12,7 +12,7 @@ import AOS from 'aos';
 // =============================================================================
 const WEDDING_CONFIG = {
   coupleNames: 'Dilsara & Isuru',
-  ceremonyIsoDate: '2027-01-04T10:40:00+05:30',
+  ceremonyIsoDate: '2027-01-14T10:40:00+05:30',
   venueAddress: "Earl's Regent Hotel, 40/1 Deveni Rajasinghe Mawatha, Kandy, Sri Lanka",
   dilsaraWhatsapp: '94700000000', // TODO: Replace with Dilsara's WhatsApp number
   isuruWhatsapp: '94700000000',   // TODO: Replace with Isuru's WhatsApp number
@@ -234,7 +234,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // ---------------------------------------------------------------------------
-  // 6. Real-time Countdown Timer (Target: 2027-01-04 10:40 AM UTC+05:30)
+  // 6. Real-time Countdown Timer (Target: 2027-01-14 10:40 AM UTC+05:30)
   // ---------------------------------------------------------------------------
   const weddingTimestamp = new Date(WEDDING_CONFIG.ceremonyIsoDate).getTime();
 
@@ -308,10 +308,10 @@ document.addEventListener('DOMContentLoaded', () => {
         'CALSCALE:GREGORIAN',
         'METHOD:PUBLISH',
         'BEGIN:VEVENT',
-        'UID:dilsara-isuru-wedding-20270104@fairytale',
+        'UID:dilsara-isuru-wedding-20270114@fairytale',
         'DTSTAMP:20261215T000000Z',
-        'DTSTART:20270104T043000Z',
-        'DTEND:20270104T103000Z',
+        'DTSTART:20270114T043000Z',
+        'DTEND:20270114T103000Z',
         'SUMMARY:Wedding of Dilsara & Isuru',
         "DESCRIPTION:Join us for the Fairytale Wedding of Dilsara & Isuru.\\n\\nSchedule:\\n10:00 AM - Guest Arrival & Welcome\\n10:40 AM - Sacred Poruwa Ceremony\\n12:30 PM - Wedding Reception & Luncheon\\n03:30 PM - Going Away Ceremony\\n\\nVenue: Earl's Regent Hotel, Kandy",
         "LOCATION:Earl's Regent Hotel, 40/1 Deveni Rajasinghe Mawatha, Kandy, Sri Lanka",
@@ -383,7 +383,7 @@ document.addEventListener('DOMContentLoaded', () => {
         formData.append('Attendance', attending);
         formData.append('Number of Guests', guests);
         formData.append('Wishes & Message', message || 'No message provided');
-        formData.append('Wedding', 'Dilsara & Isuru - 2027-01-04');
+        formData.append('Wedding', 'Dilsara & Isuru - 2027-01-14');
 
         try {
           await fetch(WEDDING_CONFIG.formspreeEndpoint, {
@@ -418,7 +418,7 @@ document.addEventListener('DOMContentLoaded', () => {
       `Attendance: ${attending}\n` +
       `Guests: ${guests}\n` +
       (message ? `Wishes: ${message}\n` : '') +
-      `Looking forward to January 04, 2027 at Earl's Regent Hotel, Kandy!`
+      `Looking forward to January 14, 2027 at Earl's Regent Hotel, Kandy!`
     );
 
     window.open(`https://wa.me/${phone}?text=${text}`, '_blank');
