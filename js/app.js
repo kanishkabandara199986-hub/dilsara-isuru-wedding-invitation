@@ -13,7 +13,7 @@ import AOS from 'aos';
 const WEDDING_CONFIG = {
   coupleNames: 'Dilsara & Isuru',
   ceremonyIsoDate: '2027-01-14T10:40:00+05:30',
-  venueAddress: "Earl's Regent Hotel, 40/1 Deveni Rajasinghe Mawatha, Kandy, Sri Lanka",
+  venueAddress: "Earl's Regent Hotel (Regent Grand Ballroom), 40/1 Deveni Rajasinghe Mawatha, Kandy, Sri Lanka",
   dilsaraWhatsapp: '94750603533',
   isuruWhatsapp: '94754762307',
   formspreeEndpoint: ''           // TODO: Add your Formspree URL e.g. 'https://formspree.io/f/your-id'
@@ -313,8 +313,8 @@ document.addEventListener('DOMContentLoaded', () => {
         'DTSTART:20270114T043000Z',
         'DTEND:20270114T103000Z',
         'SUMMARY:Wedding of Dilsara & Isuru',
-        "DESCRIPTION:Join us for the Fairytale Wedding of Dilsara & Isuru.\\n\\nSchedule:\\n10:00 AM - Guest Arrival & Welcome\\n10:40 AM - Sacred Poruwa Ceremony\\n12:30 PM - Wedding Reception & Luncheon\\n03:30 PM - Going Away Ceremony\\n\\nVenue: Earl's Regent Hotel, Kandy",
-        "LOCATION:Earl's Regent Hotel, 40/1 Deveni Rajasinghe Mawatha, Kandy, Sri Lanka",
+        "DESCRIPTION:Join us for the Fairytale Wedding of Dilsara & Isuru.\\n\\nSchedule:\\n10:00 AM - Guest Arrival & Welcome\\n10:40 AM - Sacred Poruwa Ceremony\\n12:30 PM - Wedding Reception & Luncheon\\n03:30 PM - Going Away Ceremony\\n\\nVenue: Earl's Regent Hotel (Regent Grand Ballroom), Kandy",
+        "LOCATION:Earl's Regent Hotel (Regent Grand Ballroom), 40/1 Deveni Rajasinghe Mawatha, Kandy, Sri Lanka",
         'STATUS:CONFIRMED',
         'END:VEVENT',
         'END:VCALENDAR'
@@ -418,7 +418,7 @@ document.addEventListener('DOMContentLoaded', () => {
       `Attendance: ${attending}\n` +
       `Guests: ${guests}\n` +
       (message ? `Wishes: ${message}\n` : '') +
-      `Looking forward to January 14, 2027 at Earl's Regent Hotel, Kandy!`
+      `Looking forward to January 14, 2027 at Earl's Regent Hotel (Regent Grand Ballroom), Kandy!`
     );
 
     window.open(`https://wa.me/${phone}?text=${text}`, '_blank');

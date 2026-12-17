@@ -1203,6 +1203,21 @@ body.inv-wrap::before {
   color: var(--rose-royal);
 }
 
+.venue-hall-name {
+  display: inline-block;
+  margin-top: 0.45rem;
+  padding: 4px 14px;
+  border-radius: 20px;
+  background: var(--rose-mist);
+  border: 1px solid var(--border-blush-light);
+  font-family: var(--font-display);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  color: var(--champagne-dark);
+}
+
 .venue-address {
   font-family: var(--font-sans);
   font-size: 12px;
@@ -1391,11 +1406,11 @@ body.inv-wrap::before {
 .contact-card {
   background: var(--ivory-light);
   border: 1px solid var(--border-blush-medium);
-  border-radius: 16px;
+  border-radius: 18px;
   padding: 16px 18px;
   display: flex;
-  align-items: center;
-  justify-content: space-between;
+  flex-direction: column;
+  gap: 12px;
   box-shadow: var(--shadow-card);
   transition: all 0.3s ease;
 }
@@ -1405,8 +1420,10 @@ body.inv-wrap::before {
   box-shadow: var(--shadow-fairytale);
 }
 
-.contact-person-info {
+.contact-person-header {
   text-align: left;
+  padding-bottom: 8px;
+  border-bottom: 1px dashed rgba(212, 141, 163, 0.35);
 }
 
 .contact-role {
@@ -1426,43 +1443,67 @@ body.inv-wrap::before {
   margin-top: 2px;
 }
 
-.contact-phone-number {
-  font-family: var(--font-sans);
-  font-size: 13px;
-  color: var(--text-muted);
-  font-weight: 600;
-  margin-top: 3px;
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  text-decoration: none;
-  transition: color 0.2s ease;
-}
-
-.contact-phone-number:hover {
-  color: var(--rose-royal);
-  text-decoration: underline;
-}
-
-.contact-phone-number i {
-  font-size: 14px;
-  color: var(--rose-primary);
-}
-
-.contact-actions {
+.contact-channels {
   display: flex;
+  flex-direction: column;
   gap: 8px;
 }
 
-.btn-action-icon {
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
+.contact-channel-btn {
   display: flex;
   align-items: center;
-  justify-content: center;
+  gap: 11px;
+  padding: 7px 12px 7px 7px;
+  border-radius: 999px;
+  background: var(--white-pure);
+  border: 1px solid var(--border-blush-light);
   text-decoration: none;
-  font-size: 18px;
+  transition: all 0.25s ease;
+}
+
+.contact-channel-btn:hover {
+  transform: translateY(-1px);
+  border-color: var(--rose-primary);
+  box-shadow: 0 4px 14px rgba(142, 74, 95, 0.1);
+}
+
+.contact-channel-btn.whatsapp:hover {
+  border-color: rgba(37, 211, 102, 0.55);
+  box-shadow: 0 4px 14px rgba(37, 211, 102, 0.12);
+}
+
+.channel-number {
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text-dark);
+  letter-spacing: 0.3px;
+}
+
+.channel-label {
+  margin-left: auto;
+  font-family: var(--font-sans);
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.contact-channel-btn.whatsapp .channel-label {
+  color: #1E9E4E;
+}
+
+.btn-action-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  text-decoration: none;
+  font-size: 17px;
   transition: all 0.25s ease;
 }
 
@@ -1472,8 +1513,7 @@ body.inv-wrap::before {
   border: 1px solid var(--rose-blush);
 }
 
-.btn-action-icon.call:hover {
-  transform: scale(1.1);
+.contact-channel-btn.call:hover .btn-action-icon.call {
   background: var(--rose-deep);
 }
 
@@ -1483,8 +1523,7 @@ body.inv-wrap::before {
   border: 1px solid #20BA5C;
 }
 
-.btn-action-icon.whatsapp:hover {
-  transform: scale(1.1);
+.contact-channel-btn.whatsapp:hover .btn-action-icon.whatsapp {
   background: #1EBE5D;
 }
 
