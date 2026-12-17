@@ -261,7 +261,9 @@
           setTimeout(reveal, 600);
         });
       }
-      setTimeout(reveal, 3800);
+      setTimeout(function() {
+        if (!window.__fairytaleLoaderActive) reveal();
+      }, 7000);
     })();
   </script>
 
@@ -395,7 +397,7 @@
             <p class="family-person-name">Isuru Navinda</p>
             <p class="family-relation-lead">Beloved son of</p>
             <p class="family-parents">
-              Mr. &amp; Mrs. D.M.A.C. Dissanayake
+              Mr. &amp; Mrs. Dissanayake
             </p>
           </div>
 
@@ -407,7 +409,7 @@
             <p class="family-person-name">Dilsara Ridmi</p>
             <p class="family-relation-lead">Beloved daughter of</p>
             <p class="family-parents">
-              Mr. &amp; Mrs. S. K Wimaladharma
+              Mr. &amp; Mrs. Wimaladharma
             </p>
           </div>
 
@@ -858,11 +860,6 @@
                 placeholder="Leave a fairytale blessing for Dilsara & Isuru..."
               ></textarea>
             </div>
-
-            <!-- TODO: Update RSVP response deadline if needed -->
-            <p class="rsvp-deadline-text">
-              ✦ Kindly respond by December 15, 2026 ✦
-            </p>
 
             <button type="button" class="btn-submit-rsvp" id="submit-rsvp-btn">
               <i class="ti ti-send" aria-hidden="true"></i> Confirm RSVP

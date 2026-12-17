@@ -64,10 +64,11 @@ document.addEventListener('DOMContentLoaded', () => {
   const mainContent = document.getElementById('main-content');
 
   let loadProgress = 0;
-  const loadSpeed = 35; // ms
+  const loadSpeed = 55; // ms (gentle ~2.7s dreamy progress climb)
+  window.__fairytaleLoaderActive = true;
 
   const loadingInterval = setInterval(() => {
-    loadProgress += Math.floor(Math.random() * 6) + 3;
+    loadProgress += Math.floor(Math.random() * 3) + 1;
 
     if (loadProgress >= 100) {
       loadProgress = 100;
@@ -79,13 +80,13 @@ document.addEventListener('DOMContentLoaded', () => {
       setTimeout(() => {
         gsap.to(loadingScreen, {
           opacity: 0,
-          duration: 1.1,
+          duration: 1.3,
           ease: 'power2.inOut',
           onComplete: () => {
             if (loadingScreen) loadingScreen.style.display = 'none';
             gsap.to(mainContent, {
               autoAlpha: 1,
-              duration: 1.1,
+              duration: 1.2,
               ease: 'power2.out',
               onComplete: () => {
                 AOS.refresh();
@@ -93,7 +94,7 @@ document.addEventListener('DOMContentLoaded', () => {
             });
           }
         });
-      }, 420);
+      }, 700);
     } else {
       if (progressBar) progressBar.style.width = `${loadProgress}%`;
       if (progressNumber) progressNumber.innerText = loadProgress;
