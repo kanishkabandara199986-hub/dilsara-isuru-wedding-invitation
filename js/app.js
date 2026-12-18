@@ -8,7 +8,7 @@ import AOS from 'aos';
 
 // =============================================================================
 // EASY-TO-EDIT COUPLE CONFIGURATION
-// Update phone numbers (international format without +) and Formspree endpoint
+// Update phone numbers (international format without +) or RSVP email endpoint
 // =============================================================================
 const WEDDING_CONFIG = {
   coupleNames: 'Dilsara & Isuru',
@@ -16,7 +16,8 @@ const WEDDING_CONFIG = {
   venueAddress: "Earl's Regent Hotel (Regent Grand Ballroom), 40/1 Deveni Rajasinghe Mawatha, Kandy, Sri Lanka",
   dilsaraWhatsapp: '94750603533',
   isuruWhatsapp: '94754762307',
-  formspreeEndpoint: ''           // TODO: Add your Formspree URL e.g. 'https://formspree.io/f/your-id'
+  rsvpEmail: 'ridmidilsara@gmail.com',
+  rsvpEndpoint: 'https://formsubmit.co/ajax/ridmidilsara@gmail.com'
 };
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -375,34 +376,55 @@ document.addEventListener('DOMContentLoaded', () => {
         return;
       }
 
-      submitRsvpBtn.innerHTML = '<i class="ti ti-loader-2 ti-spin"></i> Confirming...';
+      submitRsvpBtn.innerHTML = '<i class="ti ti-loader-2 ti-spin"></i> Sending RSVP...';
       submitRsvpBtn.disabled = true;
 
-      if (WEDDING_CONFIG.formspreeEndpoint) {
-        const formData = new FormData();
-        formData.append('Guest Name', name);
-        formData.append('Attendance', attending);
-        formData.append('Number of Guests', guests);
-        formData.append('Wishes & Message', message || 'No message provided');
-        formData.append('Wedding', 'Dilsara & Isuru - 2027-01-14');
+      const guestCountDisplay = attending.toLowerCase().includes('unable')
+        ? '0 (Unable to attend)'
+        : guests;
 
-        try {
-          await fetch(WEDDING_CONFIG.formspreeEndpoint, {
-            method: 'POST',
-            body: formData,
-            headers: { Accept: 'application/json' }
-          });
-        } catch (err) {
-          console.log('RSVP recorded locally:', err);
+      const payload = {
+        _subject: `Wedding RSVP: ${name} (${attending})`,
+        _template: 'table',
+        _captcha: 'false',
+        'Guest Name': name,
+        'Attendance': attending,
+        'Number of Guests': guestCountDisplay,
+        'Wishes & Blessings': message || 'No message provided',
+        'Wedding': "Dilsara & Isuru - January 14, 2027 (Earl's Regent Hotel, Kandy)"
+      };
+
+      try {
+        const response = await fetch(WEDDING_CONFIG.rsvpEndpoint, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json'
+          },
+          body: JSON.stringify(payload)
+        });
+
+        const result = await response.json().catch(() => ({}));
+        const isSuccess =
+          response.ok &&
+          (result.success === true || result.success === 'true' || result.ok === true);
+
+        if (!isSuccess) {
+          throw new Error(result.message || 'RSVP submission failed');
         }
-      }
 
-      if (rsvpFormWrap) rsvpFormWrap.style.display = 'none';
-      if (rsvpSuccess) {
-        rsvpSuccess.style.display = 'block';
-        rsvpSuccess.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        if (rsvpFormWrap) rsvpFormWrap.style.display = 'none';
+        if (rsvpSuccess) {
+          rsvpSuccess.style.display = 'block';
+          rsvpSuccess.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+        showToast('Thank you! Your RSVP has been sent.');
+      } catch (err) {
+        console.error('RSVP email error:', err);
+        submitRsvpBtn.innerHTML = '<i class="ti ti-send" aria-hidden="true"></i> Confirm RSVP';
+        submitRsvpBtn.disabled = false;
+        showToast('Could not send RSVP right now. Please try again or use WhatsApp.');
       }
-      showToast('Thank you! Your RSVP has been confirmed.');
     });
   }
 
